@@ -268,3 +268,11 @@ html.fer{--iv:#F9F3ED;--br:#604832;--tp:#B0A99A;--deep:#3d2c1d;--deeper:#2b1f14;
 .fer .fx-revtop,.fer .fx-rqtop{padding-left:0;padding-right:0;max-width:none;width:auto}
 .fer .fx-revtop{margin-top:18px;text-align:center}
 .fer .fx-rqtop{margin-bottom:8px}
+
+/* 2026-12-01 صفحات العطور (-lp): مكونات بلا صور = حبّات صغيرة تلتف (ما تأثر على فيرونتي) */
+.pyr-notes:has(.no){flex-wrap:wrap;gap:8px}
+.pyr-n.no{flex-direction:row;gap:7px;padding:7px 13px;border-radius:99px;background:#fff;border:1.5px solid var(--lc);box-shadow:0 4px 10px rgba(0,0,0,.06)}
+.pyr-n.no i,.pyr-sc.vid .pyr-n.no i{width:8px;height:8px;border:0;box-shadow:none;background:var(--lc)}
+.pyr-n.no span{font-size:13px}
+/* 2026-12-01 صفحات -lp: زجاجة طويلة (btl) بدل صورة مركّبة */
+.fer .hero.v2 .stage.comp img.btl{width:auto;height:84%;max-width:78%;object-fit:contain;bottom:34px}

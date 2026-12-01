@@ -3,15 +3,16 @@
    كل البيانات من LP.fer (src/feronti.py). */
 (function(){
 var LP=window.LP||{},D=LP.fer;if(!D)return;
+if(D.vars)for(var _k in D.vars)document.documentElement.style.setProperty(_k,D.vars[_k]);
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(v,d){return d?v.toFixed(d):Math.round(v).toLocaleString("en-US")}
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-var X={},P=D.pyr,L=P.layers;
+var X={},P=D.pyr||null,L=P?P.layers:[];
 
 /* ===== شريط الأرقام تحت صورة الهيرو ===== */
-X.afterStage='<div class="fx-stats" id="fxStats">'+D.stats.map(function(s){
+if(D.stats)X.afterStage='<div class="fx-stats" id="fxStats">'+D.stats.map(function(s){
   return'<div class="fx-st"><b>'+(s.star?'<i>★</i>':'')+(s.pre||"")+'<span class="n" data-to="'+s.v+'" data-d="'+(s.d||0)+'">'+fmt(s.v,s.d)+'</span>'+(s.suf||"")+'</b><small>'+esc(s.l)+'</small></div>'}).join("")+
-  '</div><div class="fx-rib"><i></i>'+esc(D.ribbon)+'<i></i></div>';
+  '</div>'+(D.ribbon?'<div class="fx-rib"><i></i>'+esc(D.ribbon)+'<i></i></div>':'');
 
 /* ===== الهرم العطري ===== */
 // هندسة: رأس (160,10) قاعدة y=270 نص عرضها 150، وفراغ 8 بين الطبقات
@@ -22,9 +23,9 @@ function pts(p){return p.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed
 var defs='<defs><filter id="pyBl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>'+
   '<linearGradient id="pySw" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
   '<linearGradient id="pyGl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
-  '<radialGradient id="pyGround"><stop offset="0" stop-color="#604832" stop-opacity=".22"/><stop offset="1" stop-color="#604832" stop-opacity="0"/></radialGradient>'+
+  '<radialGradient id="pyGround"><stop offset="0" stop-color="'+(P&&P.ground||"#604832")+'" stop-opacity=".22"/><stop offset="1" stop-color="'+(P&&P.ground||"#604832")+'" stop-opacity="0"/></radialGradient>'+
   L.map(function(l,i){return'<linearGradient id="pyF'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+l.c+'"/><stop offset="1" stop-color="'+l.c2+'"/></linearGradient><clipPath id="pyC'+i+'"><polygon points="'+pts(G[i])+'"/></clipPath>'}).join("")+'</defs>';
-var svg='<svg class="pyr-svg" id="pySvg" viewBox="0 0 320 290" role="img" aria-label="الهرم العطري لفيرونتي">'+defs+
+var svg='<svg class="pyr-svg" id="pySvg" viewBox="0 0 320 290" role="img" aria-label="'+esc(P&&P.aria||"الهرم العطري لفيرونتي")+'">'+defs+
   '<ellipse cx="160" cy="276" rx="170" ry="14" fill="url(#pyGround)"/>'+
   L.map(function(l,i){var p=pts(G[i]);return'<g class="band" data-i="'+i+'" style="--c:'+l.c+'">'+
     '<polygon class="halo" points="'+p+'" fill="'+l.c+'" filter="url(#pyBl)"/>'+
@@ -32,14 +33,14 @@ var svg='<svg class="pyr-svg" id="pySvg" viewBox="0 0 320 290" role="img" aria-l
     '<rect class="sw" x="-120" y="0" width="70" height="290" fill="url(#pySw)"/></g>'+
     '<polygon class="edge" points="'+p+'"/>'+
     '<text class="num" x="160" y="'+(TY[i]-(i?17:15))+'">0'+(i+1)+'</text><text class="lb" x="160" y="'+TY[i]+'">'+esc(l.s)+'</text></g>'}).join("")+'</svg>';
-X.box='<section class="fx-pyr" id="box"><div class="wrap head reveal"><div class="kick">'+esc(P.k)+'</div><h2 class="h2">'+esc(P.h)+'</h2><p class="lead">'+esc(P.lead)+'</p></div>'+
+if(P)X.box='<section class="fx-pyr" id="box"><div class="wrap head reveal"><div class="kick">'+esc(P.k)+'</div><h2 class="h2">'+esc(P.h)+'</h2><p class="lead">'+esc(P.lead)+'</p></div>'+
   '<div class="pyr-sc'+(P.vid?' vid':'')+'" id="pySc"><div class="pyr-st" id="pySt"><div class="pyr-stage'+(P.vid?' vid':'')+'">'+(P.vid?'<video id="pyVid" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" poster="'+P.vid+'.jpg?v='+(P.vidV||'')+'" data-src="'+P.vid+'.mp4?v='+(P.vidV||'')+'"></video>':'<canvas id="pyCv" aria-hidden="true"></canvas>'+svg)+'</div>'+
   '<div class="pyr-card" id="pyCard" aria-live="polite"></div><div class="pyr-hint" aria-hidden="true">نزّل لتحت<i></i></div></div></div>'+
-  '<div class="wrap"><div class="fx-pq reveal"><div class="fx-qh"><b>'+esc(P.qK||"آراء عملائنا")+'</b><span>'+esc(P.qH||"")+'</span></div>'+qcar(P.quotes,"qcP")+'</div>'+
-  radar()+'<div class="fx-words reveal">'+P.words.map(function(w,i){return(i?'<i>·</i>':'')+'<span style="animation-delay:'+(i*.35)+'s">'+esc(w)+'</span>'}).join("")+'</div></div>'+
+  '<div class="wrap">'+(P.quotes&&P.quotes.length?'<div class="fx-pq reveal"><div class="fx-qh"><b>'+esc(P.qK||"آراء عملائنا")+'</b><span>'+esc(P.qH||"")+'</span></div>'+qcar(P.quotes,"qcP")+'</div>':'')+
+  radar()+(P.words?'<div class="fx-words reveal">'+P.words.map(function(w,i){return(i?'<i>·</i>':'')+'<span style="animation-delay:'+(i*.35)+'s">'+esc(w)+'</span>'}).join("")+'</div>':'')+'</div>'+
   vsec(D.vnotes,"fx-vn")+'</section>'+
   (D.unbox?'<section class="sec fx-unbox" id="unbox">'+vsec(D.unbox,"")+
-    '<div class="wrap"><ul class="ub-pts reveal">'+D.unbox.pts.map(function(p){return'<li><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></li>'}).join("")+'</ul></div></section>':"");
+    (D.unbox.pts?'<div class="wrap"><ul class="ub-pts reveal">'+D.unbox.pts.map(function(p){return'<li><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></li>'}).join("")+'</ul></div>':'')+'</section>':"");
 
 /* فيديوهات جوّا أقسام فيرونتي — نفس كلاس .reel مال المحرك حتى يشتغل تلقائي ويطلع الصوت باللمس */
 function reel(r){return'<div class="reel"><video muted loop playsinline preload="none" poster="'+r[0]+'.jpg" src="'+r[0]+'.mp4"></video>'+
@@ -66,7 +67,7 @@ function car(root){if(!root)return;var r=root.querySelector(".fx-qr"),cs=r.child
   document.addEventListener("visibilitychange",arm);
   if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;arm()},{threshold:.5}).observe(root);else{vis=1;arm()}}
 
-function radar(){var R=88,n=P.radar.length;
+function radar(){if(!P.radar)return"";var R=88,n=P.radar.length;
   function pt(i,r){var a=-Math.PI/2+2*Math.PI*i/n;return[(r*Math.cos(a)).toFixed(1),(r*Math.sin(a)).toFixed(1)]}
   var rings=[.34,.67,1].map(function(k){return'<polygon class="rg" points="'+P.radar.map(function(_,i){return pt(i,R*k).join(",")}).join(" ")+'"/>'}).join("");
   var axes=P.radar.map(function(_,i){var p=pt(i,R);return'<line class="ra" x1="0" y1="0" x2="'+p[0]+'" y2="'+p[1]+'"/>'}).join("");
@@ -74,19 +75,19 @@ function radar(){var R=88,n=P.radar.length;
   var dots=P.radar.map(function(r,i){var p=pt(i,R*r[1]);return'<circle class="rd" cx="'+p[0]+'" cy="'+p[1]+'" r="3.4" style="transition-delay:'+(1.1+i*.09)+'s"/>'}).join("");
   var labs=P.radar.map(function(r,i){var p=pt(i,R+22);return'<text class="rl" x="'+p[0]+'" y="'+(+p[1]+5)+'">'+esc(r[0])+'</text>'}).join("");
   return'<div class="fx-radar reveal"><div class="kick">'+esc(P.radarK)+'</div><h3>'+esc(P.radarH)+'</h3><p>'+esc(P.radarLead)+'</p>'+
-    '<svg viewBox="-135 -120 270 236" aria-hidden="true"><defs><radialGradient id="rgf"><stop offset="0" stop-color="#B0A99A" stop-opacity=".55"/><stop offset="1" stop-color="#B0A99A" stop-opacity=".22"/></radialGradient></defs>'+
+    '<svg viewBox="-135 -120 270 236" aria-hidden="true"><defs><radialGradient id="rgf"><stop offset="0" stop-color="'+(P.radarC||"#B0A99A")+'" stop-opacity=".55"/><stop offset="1" stop-color="'+(P.radarC||"#B0A99A")+'" stop-opacity=".22"/></radialGradient></defs>'+
     rings+axes+'<polygon class="rp" points="'+poly+'"/>'+dots+labs+'</svg></div>'}
 
 /* ===== إلك… ولها + من قريب ===== */
 var U=D.duo,GL=D.gal;
-X.more=['<section class="sec fx-duo" id="duo"><div class="wrap"><div class="reveal"><div class="kick">'+esc(U.k)+'</div><h2 class="h2">'+esc(U.h)+'</h2><p class="lead">'+esc(U.lead)+'</p></div>'+
-  '<div class="duo-img reveal"><img loading="lazy" src="'+U.img+'" alt="فيرونتي إله وإلها"><span class="duo-tag">VERONTI · UNISEX</span></div>'+
+X.more=[];if(U)X.more.push('<section class="sec fx-duo" id="duo"><div class="wrap"><div class="reveal"><div class="kick">'+esc(U.k)+'</div><h2 class="h2">'+esc(U.h)+'</h2><p class="lead">'+esc(U.lead)+'</p></div>'+
+  '<div class="duo-img reveal"><img loading="lazy" src="'+U.img+'" alt="'+esc(U.alt||"فيرونتي إله وإلها")+'"><span class="duo-tag">'+esc(U.tag||"VERONTI · UNISEX")+'</span></div>'+
   (U.vid?'<div class="rail one fx-duov">'+reel(U.vid)+'</div>':'')+'<div class="duo-2">'+[U.he,U.she].map(function(c,i){return'<div class="duo-c reveal"><i class="'+(i?"she":"he")+'"></i><b>'+esc(c[0])+'</b><p>'+esc(c[1])+'</p></div>'}).join("")+'</div>'+
   U.q.map(function(q){return'<figure class="duo-q reveal"><div class="st">★★★★★</div><p>«'+esc(q[0])+'»</p><figcaption>'+esc(q[1])+'</figcaption></figure>'}).join("")+
-  '<button class="cta duo-cta" type="button" data-pick="1">'+esc(U.cta)+'<small><span class="n">'+fmt(U.ctaP)+'</span> د.ع</small></button></div></section>',
-  '<section class="sec fx-gal" id="gal"><div class="wrap reveal"><div class="kick">'+esc(GL.k)+'</div><h2 class="h2">'+esc(GL.h)+'</h2></div>'+
+  '<button class="cta duo-cta" type="button" data-pick="1">'+esc(U.cta)+'<small><span class="n">'+fmt(U.ctaP)+'</span> د.ع</small></button></div></section>');
+if(GL)X.more.push('<section class="sec fx-gal" id="gal"><div class="wrap reveal"><div class="kick">'+esc(GL.k)+'</div><h2 class="h2">'+esc(GL.h)+'</h2></div>'+
   '<div class="gal">'+GL.items.map(function(g){return'<figure><img loading="lazy" src="'+g[0]+'" alt="'+esc(g[1])+'"><figcaption>'+esc(g[1])+'</figcaption></figure>'}).join("")+'</div>'+
-  '<div class="gal-dots">'+GL.items.map(function(_,i){return'<i'+(i?'':' class="on"')+'></i>'}).join("")+'</div></section>'];
+  '<div class="gal-dots">'+GL.items.map(function(_,i){return'<i'+(i?'':' class="on"')+'></i>'}).join("")+'</div></section>');
 
 /* ===== التشغيل ===== */
 X.init=function(api){var $=api.$,$$=api.$$;
@@ -123,6 +124,7 @@ X.init=function(api){var $=api.$,$$=api.$$;
 
   // الهرم: التقدّم من السكرول داخل pySc
   // 2026-11-25: فيديو المكونات يمشي ويا السكرول (بالعكس: يبدي من الزجاجة عالكريمة، وينزل للورد والريحان، للفانيلا، وللعود)
+  if(P){
   var vid=$("#pyVid"),VT=P.vidT||5.9,V0=P.vidT0||0,vT=0,vRaf=0,vOn=false;
   if(vid){
     if(!RM){
@@ -147,7 +149,7 @@ X.init=function(api){var $=api.$,$$=api.$$;
     bands.forEach(function(b,j){b.classList.toggle("on",j===i);b.classList.toggle("past",j<i)});
     card.innerHTML='<div class="pyr-prog">'+L.map(function(x,j){return'<i style="--lc:'+x.c2+'"><b></b></i>'}).join("")+'</div>'+
       '<div class="pyr-t"><small><span class="n">0'+(i+1)+'</span> — '+esc(l.s)+'</small><h3>'+esc(l.t)+'</h3></div>'+
-      '<div class="pyr-notes">'+l.notes.map(function(n){return'<div class="pyr-n"><i style="background-image:url('+n[1]+')"></i><span>'+esc(n[0])+'</span></div>'}).join("")+'</div>'+
+      '<div class="pyr-notes">'+l.notes.map(function(n){return'<div class="pyr-n'+(n[1]?'':' no')+'">'+(n[1]?'<i style="background-image:url('+n[1]+')"></i>':'<i></i>')+'<span>'+esc(n[0])+'</span></div>'}).join("")+'</div>'+
       '<p class="pyr-p">'+esc(l.p)+'</p>';
     bars=card.querySelectorAll(".pyr-prog b");tint=hex(l.c2)}
   // 2026-11-25 (محمد): من يخلص الفيديو القسم ينطوي لشاشة وحدة، حتى من يصعد ما يوكّفه 3 شاشات مرة ثانية
@@ -178,6 +180,7 @@ X.init=function(api){var $=api.$,$$=api.$$;
     raf=requestAnimationFrame(frame)}
   if(cx&&!RM){size();addEventListener("resize",size);
     if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(frame)}).observe(sc)}
+  }
 
   // «خذ قطعتين» = يختار باقة القطعتين وينزل للطلب
   $$("[data-pick]").forEach(function(b){b.addEventListener("click",function(){var c=$('#pp .pcard[data-i="'+b.dataset.pick+'"]');if(c)c.click();else api.goOrder&&api.goOrder()})});
@@ -197,9 +200,9 @@ X.init=function(api){var $=api.$,$$=api.$$;
   var lst=od;if(od)["#reels"].forEach(function(k){var x=$(k);if(x){od.parentNode.insertBefore(x,lst.nextSibling);lst=x}});
   if(od&&vn){var vs=document.createElement("section");vs.className="sec fx-vnw";vs.appendChild(vn);od.parentNode.insertBefore(vs,lst.nextSibling)}
   // نقاط الياء الأخيرة بالاسم (fer.css .nm)
-  var h1=$(".hero h1");if(h1&&/ي$/.test(h1.textContent.trim()))h1.innerHTML='<span class="nm">'+h1.innerHTML+'</span>';
+  var h1=!D.noNm&&$(".hero h1");if(h1&&/ي$/.test(h1.textContent.trim()))h1.innerHTML='<span class="nm">'+h1.innerHTML+'</span>';
   // رمشة الفهد: جفنين ينزلون ويصعدون فوك العيون (fer.css .lid)، كل 3–6 ثواني ومرات رمشتين
-  var st=$(".stage.cine");
+  var st=!D.noBlink&&$(".stage.cine");
   if(st&&!RM&&st.animate){
     var lids=["l","r"].map(function(k){var e=document.createElement("i");e.className="lid "+k;e.setAttribute("aria-hidden","true");st.appendChild(e);return e});
     var K=[{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0 0)",offset:.38},{clipPath:"inset(0 0 0 0)",offset:.55},{clipPath:"inset(0 0 100% 0)"}];
