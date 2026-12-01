@@ -301,7 +301,7 @@ $("#form").addEventListener("submit",function(e){e.preventDefault();
   var nm=$("#nm").value.trim(),ph=normPhone($("#ph").value),gv=$("#gv").value,ad=$("#ad").value.trim(),ph2=normPhone($("#ph2").value);
   var bad=[setErr("nm",nm.length<2),setErr("ph",!/^07[3-9]\d{8}$/.test(ph)),setErr("ph2",!!ph2&&(!/^07[3-9]\d{8}$/.test(ph2)||ph2===ph)),setErr("gv",!gv),setErr("ad",ad.length<4)].some(Boolean);
   if(bad){var f=$(".f.err input,.f.err select,.f.err textarea");f&&f.focus();return}
-  ORDER={name:nm,phone:ph,phone2:ph2||"",governorate:gv,address:ad,items:items(),q:qty(),sel:SEL,extra:EXTRA.slice(),sum:sum(),disc:disc(),total:total(),cpn:CPN};SENT=null;
+  ORDER={name:nm,phone:ph,phone2:ph2||"",governorate:gv,address:ad,items:items(),q:qty(),sel:SEL,extra:EXTRA.slice(),sum:sum(),disc:disc(),total:total(),cpn:CPN};SENT=null;window.AJ_ORD=1;/* guard.js: المحرك استلم الطلب */
   matchUser(ORDER);track("AddPaymentInfo",{value:total(),currency:"IQD"});
   showCheck();
 });
@@ -547,4 +547,5 @@ if(TEST)(function(){function a(){var b=document.createElement("div");b.className
 // وضع التجربة فقط: ?test=1&step=done يفتح شاشة «تم التثبيت» مع كارت الضمان (ما يدز شي)
 if(TEST&&/[?&]step=done(&|$)/.test(location.search)){ORDER={name:"محمد حيدر",phone:"07701234567",phone2:"",governorate:"بغداد",address:"تجربة",items:items(),q:qty(),sel:SEL,extra:EXTRA.slice(),sum:sum(),disc:disc(),total:total(),cpn:CPN,ref:LP.code+"-"+Date.now().toString(36).toUpperCase()};SENT=null;$("#up").classList.add("open");document.body.style.overflow="hidden";done()}
 if(TEST&&/[?&]step=up(&|$)/.test(location.search)){ORDER={name:"تجربة",phone:"07701234567",phone2:"",governorate:"بغداد",address:"تجربة",items:items(),q:qty(),sel:SEL,extra:EXTRA.slice(),sum:sum(),disc:disc(),total:total(),cpn:CPN};SENT=null;showCheck()}
+window.AJ_OK=1;/* guard.js: المحرك خلّص تشغيله وزر «ثبّت» مربوط. إذا ما وصلنا هنا، guard.js يمسك الطلب */
 })();
