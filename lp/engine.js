@@ -158,6 +158,8 @@ if(LP.formEarly&&iBox>=0&&iOrd>iBox){var OS=A.splice(iOrd,1)[0];A.splice(iBox+1,
 document.getElementById("app").innerHTML=A.join("");
 // 2026-11-25 (محمد): بعد السلم السعري ← الفيديوات ← الآراء المكتوبة ← باقي المسار. صفحات v1 الطلب ينصعد بعد الهيرو مباشرة
 if(LP.vidsUp){var _od=document.getElementById("order");if(_od){var _p=_od.parentNode,_hr=_p.querySelector(":scope > section.hero");if(!V2&&_hr)_p.insertBefore(_od,_hr.nextSibling);var _l=_od;["reels","rev"].forEach(function(k){var x=document.getElementById(k);if(x&&x.parentNode===_p){_p.insertBefore(x,_l.nextSibling);_l=x}})}}
+// 2026-12-01 (محمد): الآراء قبل السعر (revTop): راس الآراء + سكرينات الزبائن ينصعدون قبل الطلب حتى القرار يجي بعد ما يشوف آراء الناس. الباقي (الرسائل والآراء المكتوبة) يبقى بمكانه
+if(LP.revTop){var _rv=document.getElementById("rev"),_o2=document.getElementById("order");if(_rv&&_o2){var _rt=document.createElement("section");_rt.className="sec";_rt.id="revTop";_rt.style.background="#f3ebe2";var _k=_rv.querySelector(":scope > .wrap"),_r=_rv.querySelector(":scope > .rail");if(_k)_rt.appendChild(_k);if(_r)_rt.appendChild(_r);_o2.parentNode.insertBefore(_rt,_o2);[].forEach.call(document.querySelectorAll('a[href="#rev"]'),function(x){x.setAttribute("href","#revTop")})}}
 // 2026-11-25 (محمد): قياس وصول الأقسام: كل قسم رئيسي يدز حدث بكسل واحد أول ما 30% منه يدخل الشاشة: Sec_<الصفحة>_<ترتيبه>_<القسم>. الترتيب يتحسب لحظة الوصول (fer.js يعيد الترتيب بعدين)
 (function(){if(!window.IntersectionObserver)return;var app=document.getElementById("app");if(!app)return;var seen={};
   function tops(){return [].filter.call(app.querySelectorAll("section"),function(s){return !(s.parentNode&&s.parentNode.closest&&s.parentNode.closest("section"))})}
