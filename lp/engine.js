@@ -257,7 +257,8 @@ if(LP.hl&&$("#pp"))setTimeout(function(){var pp=$("#pp");pp.classList.add("shine
 /* ===== الشريط السفلي والأزرار ===== */
 var orderSec=$("#order"),heroCta=$(".hero .cta"),inHero=true,inOrder=false;
 function stick(){$("#sticky").classList.add("show")}stick();
-new IntersectionObserver(function(e){inHero=e[0].isIntersecting;stick()}).observe(heroCta);
+/* 2026-12-01: noHeroPrice يشيل زر الهيرو، فلازم نتأكد إنه موجود وإلا يوكف كل السكربت (الطلب ما يشتغل) */
+if(heroCta)new IntersectionObserver(function(e){inHero=e[0].isIntersecting;stick()}).observe(heroCta);else inHero=false;
 new IntersectionObserver(function(e){inOrder=e[0].isIntersecting;stick();if(inOrder)vcOnce()},{threshold:.05}).observe(orderSec);
 function goOrder(){var o=$("#order");o&&o.scrollIntoView({behavior:"smooth"});if(!window.__ic){window.__ic=1;track("InitiateCheckout",{value:total(),currency:"IQD",content_ids:items().map(function(s){return CAT[s].pid})})}}
 function bindGo(r){$$("[data-go]",r).forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();goOrder()})})}
