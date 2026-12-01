@@ -38,7 +38,8 @@ function dN(n){return n<=1?0:n===2?DISC[2]:DISC[3]+(n-3)*DISC[2]}
 var TIERS=LP.tiers||(LP.bundle?[{q:1,price:U}]:[1,2,3].map(function(q){return{q:q,price:q*U-dN(q)}}));
 /* 2026-12-01 (محمد): فيرونتي: القطعتين جاهزة (selAt) + التوصيل مجاني من freeShipQ قطع. باقي الصفحات ما تتأثر */
 if(LP.selAt&&TIERS[LP.selAt])SEL=LP.selAt;
-function shipFor(q){return LP.freeShipQ&&q>=LP.freeShipQ?0:SHIP}
+/* 2026-12-02 (محمد): صفحات العطور المفردة (xFlat): إذا ضاف أي عطر ثاني التوصيل مجاني */
+function shipFor(q){return (LP.freeShipQ&&q>=LP.freeShipQ)||(LP.xFlat&&EXTRA.length)?0:SHIP}
 function qty(){return TIERS[SEL].q}
 function items(){var a=[];for(var i=0;i<qty();i++)a=a.concat(BASE);return a.concat(EXTRA)}
 function sum(){return items().reduce(function(a,s){return a+(CAT[s]?CAT[s].price:0)},0)}
@@ -235,7 +236,7 @@ function paintCart(){var n=items().length,d=disc(),T=TIERS[SEL];
   $$(".tier").forEach(function(b){b.addEventListener("click",function(){SEL=+b.dataset.i;PICKED=true;paintCart()})});
   var ns=nextSave(), full=EXTRA.length>=3;
   $("#pickH").textContent=EXTRA.length?"تريد تضيف عطر ثاني بعد؟":"تريد تضيف عطر ثاني ويّا طلبك؟";
-  $("#pickL").innerHTML=full?"وصلت أعلى عدد إضافات بالطلب.":LP.xFlat?(EXTRA.length?'✓ انحسبلك خصم <b class="n">'+money(LP.xFlat)+'</b> د.ع على المجموع. تكدر تضيف بعد بسعر العرض.':'ضيف أي عطر من هنا ويّا طلبك، وينزل المجموع <b class="n">'+money(LP.xFlat)+'</b> د.ع مرة وحدة.'):'كل عطر تضيفه ينزل المجموع. العطر الجاي ينزله <b class="n">'+money(ns)+'</b> د.ع إضافية.';
+  $("#pickL").innerHTML=full?"وصلت أعلى عدد إضافات بالطلب.":LP.xFlat?(EXTRA.length?'✓ انحسبلك خصم <b class="n">'+money(LP.xFlat)+'</b> د.ع والتوصيل صار مجاني. تكدر تضيف بعد بسعر العرض.':'ضيف أي عطر من هنا ويّا طلبك، وينزل المجموع <b class="n">'+money(LP.xFlat)+'</b> د.ع والتوصيل يصير مجاني.'):'كل عطر تضيفه ينزل المجموع. العطر الجاي ينزله <b class="n">'+money(ns)+'</b> د.ع إضافية.';
   $("#picks").style.display=full?"none":"flex";
   $("#picks").innerHTML=Object.keys(CAT).filter(function(s){return BASE.indexOf(s)<0&&!CAT[s].noPick&&!(LP.xFlat&&EXTRA.indexOf(s)>=0)}).map(function(s){var c=CAT[s];return'<button type="button" class="pk" data-add="'+s+'"><img loading="lazy" src="'+c.img+'" alt=""><b>'+esc(c.name)+'</b><span>'+esc(c.line)+'</span><div class="pp n">'+(LP.xFlat&&c.was>c.price?'<s>'+money(c.was)+'</s> ':"")+money(c.price)+'</div><span class="ad">'+(ns?'+ ضيف وخصم '+money(ns):'+ ضيف')+'</span></button>'}).join("");
   $$("#picks [data-add]").forEach(function(b){b.addEventListener("click",function(){addExtra(b.dataset.add)})});
@@ -251,7 +252,7 @@ function paintCart(){var n=items().length,d=disc(),T=TIERS[SEL];
     $$("#pp .pcard").forEach(function(b){b.addEventListener("click",function(){SEL=+b.dataset.i;PICKED=true;paintCart();goOrder()})})}
   if($("#hNow"))$("#hNow").textContent=money(total());
   if($("#hNote"))$("#hNote").innerHTML=(n<=BASE.length)?(LP.priceNote||"")+(LP.bundle?"":'<br>عطرين بخصم <b class="n">18,000</b> · 3 بخصم <b class="n">40,000</b>'):'<s class="was n">'+money(wasAll)+'</s>'+(LP.bundle?unitName(T.q)+(EXTRA.length?" + "+EXTRA.length+(EXTRA.length>1?" عطور":" عطر"):""):n+' عطور بالطلب')+(LP.noSave?'':' · وفّرت <b class="n">'+money(saved)+'</b>');
-  $("#stPr").textContent=money(total());$("#stLab").textContent=n<=BASE.length?LP.name:(LP.bundle?unitName(T.q)+(LP.xFlat?" + "+(EXTRA.length===1?"عطر":EXTRA.length===2?"عطرين":EXTRA.length+" عطور"):""):n+" عطور")+(LP.xFlat&&xOff()?" · خصم "+money(xOff()):LP.noSave?"":" · وفّرت "+money(saved));if(CPN)$("#stLab").textContent+=" · كود "+CPN.code;
+  $("#stPr").textContent=money(total());$("#stLab").textContent=n<=BASE.length?LP.name:(LP.bundle?unitName(T.q)+(LP.xFlat?" + "+(EXTRA.length===1?"عطر":EXTRA.length===2?"عطرين":EXTRA.length+" عطور"):""):n+" عطور")+(LP.xFlat&&xOff()?" · خصم "+money(xOff())+" · توصيل مجاني":LP.noSave?"":" · وفّرت "+money(saved));if(CPN)$("#stLab").textContent+=" · كود "+CPN.code;
   if(LP.selAt&&!PICKED&&!EXTRA.length){$("#stPr").textContent=money(TIERS[0].price);$("#stLab").textContent=LP.name+" · يبدأ من"}
 }
 paintCart();
