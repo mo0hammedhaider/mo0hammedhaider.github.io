@@ -487,3 +487,15 @@ section{position:relative}
 .cprow{display:flex;gap:8px}.cprow input{flex:1;letter-spacing:.12em;text-transform:uppercase;text-align:left}.cprow input:disabled{opacity:.75}
 .cprow button{flex:none;padding:0 20px;height:52px;border-radius:14px;background:var(--iv);color:var(--br);font-weight:900;font-size:16px}
 .f .hint.bad{color:#f0b8b0}#cpB[hidden]{display:none}
+
+/* 2026-12-01 (محمد): كرت القطعتين بفيرونتي: إطار ذهبي، سطر «الثانية بـ…» و«التوصيل مجاني»، ولمعة وحدة بس (مو نبض) */
+.pcard .nx{display:block;font-size:12px;font-weight:800;color:#8a5a12;margin-top:4px;line-height:1.35}
+.pcard .nx.fs{font-weight:700;color:#1f4a28;background:#dcebd8;padding:2px 9px;border-radius:99px}
+.pcard.hl{border-color:#C9962F;box-shadow:0 10px 24px rgba(201,150,47,.22)}
+.pcard.hl.on{border-color:#C9962F;box-shadow:0 14px 30px rgba(201,150,47,.3),0 0 0 3px rgba(201,150,47,.18)}
+.pcard.hl .badge{background:#C9962F;color:#fff}
+.pcard.hl::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(255,236,190,.7) 50%,transparent 60%) no-repeat;background-size:300% 100%;background-position:120% 0;opacity:0}
+.shine1 .pcard.hl::after{animation:fxShine 1.3s ease-out 1 both}
+@keyframes fxShine{0%{background-position:120% 0;opacity:1}100%{background-position:-20% 0;opacity:1}}
+@media (prefers-reduced-motion:reduce){.shine1 .pcard.hl::after{animation:none}}
+.tier.hl{border-color:#C9962F}
