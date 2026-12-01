@@ -127,7 +127,11 @@ if(w&&g){/* 2026-11-25 🔒 قاعدة كل صفحات الهبوط: رسالة 
   var gs=g.querySelector("svg");g.textContent="";if(gs)g.appendChild(gs);g.appendChild(document.createTextNode(G("ارسل كارت الضمان مالتك على الواتساب","ارسلي كارت الضمان مالتچ على الواتساب")));
   g.addEventListener("click",function(){try{!LOCAL&&window.fbq&&fbq("track","Contact",{content_name:"wa_confirm"})}catch(e){}})}
 var key="hair_px_"+o.order_id;try{if(localStorage.getItem(key))return}catch(e){}
-function fire(){if(LOCAL)return true;if(!window.fbq||!window.AJ_PIXEL)return false;
+var snp=0;
+function fire(){if(LOCAL)return true;
+  /* سناب (2026-12-01): يطلع مرة وحدة بنفس رقم الطلب، حتى لو بكسل ميتا انحجب */
+  if(!snp&&window.AJ_SNAP){snp=1;try{if(window.AJ_SNAP_USER)AJ_SNAP_USER(o.phone);AJ_SNAP("Purchase",{value:o.total,currency:"IQD",content_ids:o.ids||["hair-treatment-"+o.bundle],num_items:o.bundle+(o.addon?1:0)},{eventID:o.order_id})}catch(e){}}
+  if(!window.fbq||!window.AJ_PIXEL)return false;
   /* المطابقة المتقدمة انطت ويا أول init بالـhead (window.AJ_AM) */
   try{fbq("track","Purchase",{value:o.px_value!=null?o.px_value:o.total,currency:o.px_cur||"IQD",content_ids:o.ids||["hair-treatment-"+o.bundle],content_type:"product",num_items:o.bundle+(o.addon?1:0)},{eventID:o.order_id});
     localStorage.setItem(key,"1")}catch(e){}return true}

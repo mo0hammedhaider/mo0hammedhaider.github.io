@@ -17,7 +17,7 @@ var SRC=(function(){var k="hair_src",q=new URLSearchParams(location.search),v={}
 
 /* ===== التتبع ===== */
 var fired={};
-function track(ev,p,o){if(LOCAL)return;try{if(window.fbq&&window.AJ_PIXEL)fbq("track",ev,p||{},o||{})}catch(e){}}
+function track(ev,p,o){if(LOCAL)return;try{if(window.AJ_SNAP)AJ_SNAP(ev,p,o)}catch(e){}try{if(window.fbq&&window.AJ_PIXEL)fbq("track",ev,p||{},o||{})}catch(e){}}
 function once(ev,p){if(fired[ev])return;fired[ev]=1;track(ev,p)}
 /* ميتا ما تقبل الدينار (IQD) كعملة، فالقيمة تنحسب بالدولار للبكسل والـCAPI بس — الطلب والشيت يبقون بالدينار */
 function pxCur(){return(C.pixel_currency||"USD").toUpperCase()}
