@@ -4,7 +4,7 @@
    وداخل matchUser (لحظة «ثبّت»):           if(window.AJ_SNAP_USER)AJ_SNAP_USER(o.phone);
    ما يرسل شي من localhost أو ?test=1 (نفس حماية بكسل ميتا). */
 (function () {
-  var SNAP_PIXEL = "ecc79e20-9f54-48d2-a19e-ee89260b165b"; // «Aljassmi Web»، حساب GIGGI BLACK Self Service (2026-12-01)
+  var SNAP_PIXEL = "a0a6273a-69f4-486a-a81c-64471731242d"; // «giggi_black Pixel»، حساب giggi_black (Promofix) — الوحيد المعتمد (2026-12-01)
   var RATE = 1310;          // دينار لكل دولار: سناب يحسب العائد بالدولار مثل الصرف
   var CUR = "USD";
 
