@@ -1,4 +1,4 @@
-/* محرّك صفحات باقات الجمعة البيضاء — go.aljassmi.shop/bf*
+/* محرّك صفحات باقات الجسمي (كانت الجمعة البيضاء، انشالت 2026-12-01) — go.aljassmi.shop/bf*
    مبني على محرّك الطلب المجرّب (engine.js): نفس النموذج والوسيط والبكسل، والسلّة هنا باقات:
    باقة = سعرها · باقتين = خصم 8% من سعر باقة · 3 باقات = 15% من سعر باقة (مدوّر للألف)، فوق خصم الباقة نفسها.
    القواعد: بلا تواريخ ولا مدد، الندرة بالكمية، «قيمة المنتجات منفردة»، صور حقيقية بس. */
@@ -45,11 +45,11 @@ function perfCard(k){var p=PF[k];if(!p)return"";
 function bundleCard(b,cls){var B=BD[b];return'<a class="bcard reveal'+(cls?" "+cls:"")+'" href="../'+B.slug+'/"><img loading="lazy" src="../lp/bf/hero-'+b+'.webp" alt="'+esc(B.name)+'"><div class="bt"><b>'+esc(B.name)+'</b><span>'+esc(B.short)+'</span></div><div class="bp"><s class="n">'+money(B.was)+'</s><b class="n">'+money(B.price)+'</b><small>د.ع · توفّر '+money(B.was-B.price)+'</small></div></a>'}
 
 var A=[];
-A.push('<div class="ticker" aria-hidden="true"><div class="t">'+[0,1,2].map(function(){return["باقات الجمعة البيضاء","تجرّب التستر قبل لا تدفع","ضمان 7 أيام استبدال واسترجاع","توصيل لكل المحافظات 5,000","الدفع عند الاستلام"].map(function(t){return"<span>"+t+"</span>"}).join("")}).join("")+'</div></div>');
+A.push('<div class="ticker" aria-hidden="true"><div class="t">'+[0,1,2].map(function(){return["باقات دار الجسمي","تجرّب التستر قبل لا تدفع","ضمان 7 أيام استبدال واسترجاع","توصيل لكل المحافظات 5,000","الدفع عند الاستلام"].map(function(t){return"<span>"+t+"</span>"}).join("")}).join("")+'</div></div>');
 A.push('<header class="wrap hdr"><img src="../lp/logo.png" alt="الجسمي"><b>دار الجسمي للعطور</b></header>');
 
 if(HUB){
-  A.push('<section class="hero bfh"><div class="wrap"><div class="en">WHITE FRIDAY · باقات الجمعة البيضاء</div><h1>'+ORDER_IDS.length+' باقات… وتوفير فوق التوفير</h1><p class="tag">اختار باقتك، وإذا تاخذ باقتين أو 3 ينزل خصم إضافي.</p>'+
+  A.push('<section class="hero bfh"><div class="wrap"><div class="en">AL JASSMI · باقات دار الجسمي</div><h1>'+ORDER_IDS.length+' باقات… وتوفير فوق التوفير</h1><p class="tag">اختار باقتك، وإذا تاخذ باقتين أو 3 ينزل خصم إضافي.</p>'+
     '<div class="ladder3"><div><small>باقة واحدة</small><b>سعرها الثابت</b></div><div class="mid"><small>باقتين</small><b>خصم إضافي</b><em>ينزل بالسلة</em></div><div><small>3 باقات</small><b>خصم أكبر</b><em>ينزل بالسلة</em></div></div>'+
     '<p class="sub">الخصم الإضافي فوق خصم الباقة نفسها. تجرب التستر قبل لا تدفع.</p>'+
     '<a class="cta" href="#bundles" data-go-s>شوف الباقات</a></div></section>');
@@ -102,7 +102,7 @@ if(HUB){
   var FAQ=[["ما أكدر أشمّها من الموبايل… شلون أعرف إذا تعجبني؟","ما تحتاج تخمّن. المندوب يوصل ويّا تستر زجاجي، تجربه قدامه بدون ما تفتح علبة العطر. إذا ما ناسبك، ترفض الطلب بمكانه وما تدفع شي."],
     ["شلون يشتغل خصم الباقتين والثلاث؟","كل باقة بسعرها الثابت، وإذا تاخذ باقتين ينزل عليك خصم إضافي، و3 باقات خصم أكبر، ويبين المبلغ بالسلة. الخصم فوق خصم الباقة نفسها، وتختار الباقات اللي تريدها."],
     ["شنو يعني «قيمة المنتجات منفردة»؟","هي مجموع أسعار كل عطر ومنتج بالباقة لو تشتريها وحدة وحدة. الباقة أرخص منها."],
-    ["الباقة لشوكت؟","الأسعار ثابتة طول عرض الجمعة البيضاء."],
+    ["الباقة لشوكت؟","الأسعار ثابتة طول فترة العرض."],
     ["شوكت يوصلني؟ وبكم التوصيل؟","التوصيل 5,000 د.ع لكل المحافظات. ببغداد خلال 18 ساعة من تأكيد الطلب، وباقي المحافظات 24 إلى 48 ساعة. المندوب يتصل بيك قبل ما يوصل."],
     ["لازم أدفع هسه؟","لا. تدفع نقداً للمندوب بعد ما تجرب التستر. بعد ما ترسل الطلب نتصل بيك نأكد العنوان."]].concat(LP.faq||[]);
   A.push('<section class="sec" id="faq"><div class="wrap"><div class="kick">قبل لا تطلب</div><h2 class="h2">أسئلة تدور براسك</h2><div style="margin-top:14px">'+FAQ.map(function(q,i){return'<details class="qa"'+(i===0?" open":"")+'><summary>'+q[0]+'<i></i></summary><p>'+q[1]+'</p></details>'}).join("")+'</div><a class="cta" href="#order" data-go>ثبّت '+esc(LP.name)+'</a></div></section>');
@@ -121,7 +121,7 @@ $$(".reel").forEach(function(el){el.addEventListener("click",function(){var v=$(
   $$(".reel video").forEach(function(o){o.muted=true});$$(".reel .snd").forEach(function(b){b.innerHTML=ICON.sndOff});
   v.muted=!on;if(on){v.currentTime=0;v.play().catch(function(){});$(".snd",el).innerHTML=ICON.sndOn;track("ViewReel")}})});
 $$("[data-go-s]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();$("#bundles").scrollIntoView({behavior:"smooth"})})});
-if(HUB){track("ViewContent",{content_ids:ORDER_IDS.map(function(b){return"bf-"+b}),content_name:"باقات الجمعة البيضاء",content_type:"product"});return}
+if(HUB){track("ViewContent",{content_ids:ORDER_IDS.map(function(b){return"bf-"+b}),content_name:"باقات دار الجسمي",content_type:"product"});return}
 
 // الآراء
 if($("#quotes")){var Q=LP.quotes||[];$("#quotes").innerHTML=Q.map(function(q){return'<div class="qt"><div class="st">★★★★★</div><p>«'+esc(q[0])+'»</p><div class="w"><span>زبون من زبائن الجسمي</span>'+(q[1]?"<em>"+esc(q[1])+"</em>":"")+'</div></div>'}).join("")}
@@ -222,7 +222,7 @@ function hairName(id){var h=HAIR.items.filter(function(x){return x.id===id})[0];
 function orderText(o){
   var q=o.q, hp=o.hair?HAIR.price:0, all=o.total+hp, nm=o.items.map(function(s){return CAT[s].rz});
   var L=["━━━━━━━━━━━━"];
-  L.push("🛍 باقات الجمعة البيضاء: "+nm.join(" + ")+" · "+unitName(q));
+  L.push("🛍 باقات الجسمي: "+nm.join(" + ")+" · "+unitName(q));
   if(o.disc)L.push("🏷 توفير: "+money(o.disc)+(q>1?" (منها "+money(xd(q))+" خصم إضافي لـ"+unitName(q)+")":""));
   if(o.hair)L.push("➕ إضافة على نفس الطلب: "+hairName(o.hair)+" بـ28,000 بدل 58,000");
   L.push("💰 المجموع: "+money(all)+" + توصيل "+money(SHIP)+" = "+money(all+SHIP)+" د.ع (دفع عند الاستلام)","━━━━━━━━━━━━","",
