@@ -87,14 +87,14 @@ if(V2&&LP.inBox&&!X.box){iBox=A.length;A.push('<section class="sec" id="box"><di
   '</div></div></section>')}
 
 // الريلز (ناس حقيقيين) — بعد الهيرو مباشرة لأن الوجه الحقيقي أقوى دليل
-function reelHtml(r){return'<div class="reel"><video muted loop playsinline preload="none" poster="'+r[0]+'.jpg" src="'+r[0]+'.mp4"></video><button class="snd" aria-label="الصوت">'+ICON.sndOff+'</button><div class="lab"><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></div></div>'}
+function reelHtml(r){return'<div class="reel"><video muted loop playsinline preload="none" data-poster="'+r[0]+'.jpg" src="'+r[0]+'.mp4"></video><button class="snd" aria-label="الصوت">'+ICON.sndOff+'</button><div class="lab"><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></div></div>'}
 if(LP.reels&&LP.reels.length) A.push('<section class="sec dark" id="reels"><div class="wrap reveal"><div class="kick">'+(LP.reelsK||"ناس حقيقيين، مو ممثلين")+'</div><h2 class="h2">'+(LP.reelsH||"شوف شنو كالوا عنه")+'</h2></div><div class="rail" id="rail">'+
   LP.reels.map(reelHtml).join("")+
   '</div><p class="hint">اضغط على الفيديو حتى تسمع الصوت</p></section>');
 
 // رحلة الرشّة
 if(!V2) A.push('<section class="sec" id="smell"><div class="wrap"><div class="reveal"><div class="kick">'+(LP.journeyK||"شلون رائحته؟")+'</div><h2 class="h2">'+(LP.journeyH||"رشّة وحدة… وثلاث مراحل")+'</h2><p class="lead">'+(LP.journeyLead||"اضغط على كل مرحلة وشوف شنو تشم.")+'</p></div><div class="journey">'+
-  LP.journey.map(function(j,i){return'<div class="stage3 reveal'+(i===0?" on":"")+'" data-i="'+i+'"><div class="tm">'+(j.img?'<img src="'+j.img+'" alt="">':'<i></i>')+'<span>'+j.t+'</span></div><div><b>'+j.h+'</b><p>'+j.p+'</p><div class="notes">'+j.notes.map(function(n){return"<span>"+n+"</span>"}).join("")+'</div></div></div>'}).join("")+
+  LP.journey.map(function(j,i){return'<div class="stage3 reveal'+(i===0?" on":"")+'" data-i="'+i+'"><div class="tm">'+(j.img?'<img loading="lazy" src="'+j.img+'" alt="">':'<i></i>')+'<span>'+j.t+'</span></div><div><b>'+j.h+'</b><p>'+j.p+'</p><div class="notes">'+j.notes.map(function(n){return"<span>"+n+"</span>"}).join("")+'</div></div></div>'}).join("")+
   '</div>'+(LP.img.ing?'<div class="ingimg reveal"><img loading="lazy" src="'+LP.img.ing+'" alt="مكونات '+esc(LP.name)+'"></div>':"")+'</div></section>');
 
 // القصة
@@ -549,3 +549,10 @@ if(TEST&&/[?&]step=done(&|$)/.test(location.search)){ORDER={name:"محمد حي�
 if(TEST&&/[?&]step=up(&|$)/.test(location.search)){ORDER={name:"تجربة",phone:"07701234567",phone2:"",governorate:"بغداد",address:"تجربة",items:items(),q:qty(),sel:SEL,extra:EXTRA.slice(),sum:sum(),disc:disc(),total:total(),cpn:CPN};SENT=null;showCheck()}
 window.AJ_OK=1;/* guard.js: المحرك خلّص تشغيله وزر «ثبّت» مربوط. إذا ما وصلنا هنا، guard.js يمسك الطلب */
 })();
+
+/* 2026-12-01 (محمد «خففها»): صور الفيديوهات (poster) تتحمّل بس لمّا الفيديو يقرب، مو كلها أول ما تنفتح الصفحة. */
+(function(){function show(v){var p=v.getAttribute("data-poster");if(p){v.poster=p;v.removeAttribute("data-poster")}}
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{rootMargin:"600px 300px"}):null;
+function scan(){var vs=document.querySelectorAll("video[data-poster]:not([data-lz])");for(var i=0;i<vs.length;i++){vs[i].setAttribute("data-lz","1");if(io)io.observe(vs[i]);else show(vs[i])}}
+document.addEventListener("play",function(e){if(e.target&&e.target.tagName==="VIDEO")show(e.target)},true);
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",scan);else scan();window.addEventListener("load",scan);setTimeout(scan,1500);setTimeout(scan,4000)})();
