@@ -257,3 +257,14 @@ html.fer{--iv:#F9F3ED;--br:#604832;--tp:#B0A99A;--deep:#3d2c1d;--deeper:#2b1f14;
 .fer .fx-eta b{color:#F2C766}
 .fer .fx-eta svg{flex:none;width:22px;height:22px;fill:none;stroke:#E0A526;stroke-width:1.7;stroke-linejoin:round}
 .fer .fx-duov{padding-top:6px}
+/* 2026-12-01: سطور «الثانية بـ…» و«التوصيل مجاني» بعمود الاسم + كرت القطعتين الذهبي */
+.fer .pcard{grid-template-areas:"rd pl pv" "rd sv pv" "rd nx pv" "rd fs pv"}
+.fer .pcard .nx{grid-area:nx;justify-self:start;margin-top:2px}
+.fer .pcard .nx.fs{grid-area:fs}
+.fer .pcard.hl,.fer .pcard.hl.on{border-color:#C9962F}
+.fer .pcard.hl.on::before{border-color:#C9962F;background:#C9962F}
+.fer .pcard.hl .badge{background:#C9962F;color:#fff}
+/* 2026-12-01: الآراء فوك السعر (داخل الهيرو) */
+.fer .fx-revtop,.fer .fx-rqtop{padding-left:0;padding-right:0;max-width:none;width:auto}
+.fer .fx-revtop{margin-top:18px;text-align:center}
+.fer .fx-rqtop{margin-bottom:8px}

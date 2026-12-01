@@ -103,7 +103,9 @@ X.init=function(api){var $=api.$,$$=api.$$;
   }
   // 2026-11-27 (محمد): الرسائل المكتوبة صارت كاروسيل يمشي وحده بأول قسم الآراء، وزر «جرّبه» بآخره
   if(rv){var qs=$("#quotes"),hw2=rv.querySelector(".wrap");
-    if(qs&&D.revQ&&hw2){var qw=document.createElement("div");qw.className="wrap fx-rq";qw.innerHTML=qcar(D.revQ,"qcR");hw2.parentNode.insertBefore(qw,hw2.nextSibling);qs.remove();var mq=$("#moreQ");if(mq)mq.remove()}
+    if(qs&&D.revQ&&hw2){var qw=document.createElement("div");qw.className="wrap fx-rq";qw.innerHTML=qcar(D.revQ,"qcR");hw2.parentNode.insertBefore(qw,hw2.nextSibling);qs.remove();
+      /* 2026-12-01 (محمد): التقييم + «شنو كتبوا» + كاروسيل الآراء ينتقلون جوا «من أكثر عطورنا مبيعاً»، قبل السعر */
+      var rb=$(".fx-rib");if(rb){rb.parentNode.insertBefore(qw,rb.nextSibling);rb.parentNode.insertBefore(hw2,qw);hw2.classList.add("fx-revtop");qw.classList.add("fx-rqtop")}var mq=$("#moreQ");if(mq)mq.remove()}
     if(D.revCta){var lw2=rv.lastElementChild,cb=document.createElement("button");cb.type="button";cb.className="cta fx-revcta";cb.innerHTML=esc(D.revCta[0])+'<small>'+esc(D.revCta[1])+'</small>';
       cb.addEventListener("click",function(){api.goOrder&&api.goOrder()});lw2.insertBefore(cb,lw2.querySelector(".disc"))}}
   car($("#qcR"));car($("#qcP"));
