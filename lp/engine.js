@@ -494,24 +494,48 @@ function orderProd(o,cust){var B=LP.bundle,q=o.q,ex=o.extra||[];
   var cnt={};ex.forEach(function(s){cnt[s]=(cnt[s]||0)+1});Object.keys(cnt).forEach(function(s){P.push(rz(s)+(cnt[s]>1?" × "+cnt[s]:""))});
   if(o.hair)P.push(hairName(o.hair)+(cust?"":" (بـ28 الف بدل 58)"));
   return P.join(" + ")}
+/* 2026-12-02 (محمد): نص الطلب بنفس شكل رسالة بوت «روزنامة - انشاء الطلبات» بالضبط، حتى البوت يقرا الأسماء ويحسب المبلغ صح:
+   الاسم / «المنتج : <اسم روزنامة> ، العدد N» لكل منتج أو باقة (بدون أقواس ولا محتويات الباقة) / الرقم / المحافظة- العنوان / ملاحظة.
+   السبب: «الهيبة (داريوس + فيساري + مخمرية)» دوّخ البوت ونزّل الطلب 77 الف بدال 145. الأسماء من /merchant/products بروزنامة. */
+var RZN={"بورفون":"بورڤون","فيساري":"فساري","مخمرية فزاع الخير":"مخمرية","التنوّع اليومي":"التنوع اليومي","الإمبراطوريات الأربع VIP":"الامبراطوريات الاربعة VIP","الإغراء المطلق":"الاغراء المطلق"};
+var RZH={urban:"عطر شعر ومعالج urban",chic:"عطر شعر ومعالج  chic",silky:"عطر شعر ومعالج silky",majestic:"عطر شعر ومعالج magestic"};
+function rzN(n){n=String(n||"").split("||")[0].trim();return RZN[n]||n}
+function botLines(o){var B=LP.bundle,L=[],cnt={},ord=[];
+  function add(n,k){n=rzN(n);if(!cnt[n]){cnt[n]=0;ord.push(n)}cnt[n]+=k}
+  add(B?(B.rz||LP.name):((CAT[LP.slug]||{}).rz||LP.name),o.q);
+  (o.extra||[]).forEach(function(s){add((CAT[s]||{}).rz||(CAT[s]||{}).name||s,1)});
+  if(o.hair){var n=RZH[o.hair]||hairName(o.hair);cnt[n]=(cnt[n]||0)+1;if(ord.indexOf(n)<0)ord.push(n)}
+  ord.forEach(function(n){L.push("المنتج : "+n+" ، العدد "+cnt[n])});return L}
+/* شكد البوت راح يحسبها: سعر روزنامة (final_price) لكل منتج + 5,000 توصيل (مثال الفريق: دمار 68 + اجا الليل 35 + 5 = 108).
+   الأسعار منسوخة من روزنامة 2026-12-02؛ إذا تغيّر سعر بروزنامة حدّثه هنا (python3 ~/aljassmi-os/tools/rozenama.py). */
+var RZP={"نبض":115000,"سور":90000,"فساري":88000,"سارفن":78000,"كيفورا":73000,"دمار":68000,"إليت":63000,"اجا الليل":35000,"فزاع الخير":35000,"مخمرية":20000,
+  "بورڤون":95000,"داريوس":100000,"كالفيان":85000,"فيرونتي":68000,"نار الليل":90000,"الرقي والانتعاش":108000,"الاغراء المطلق":118000,"الحكاية الكاملة":128000,
+  "القلب والقوة":130000,"الهيبة":140000,"الامبراطوريات الاربعة VIP":275000,"التنوع اليومي":295000,"كبار شخصيات الجسمي VVIP":661000,"سطوة الأثر":151000,
+  "عطر شعر ومعالج urban":28000,"عطر شعر ومعالج  chic":28000,"عطر شعر ومعالج silky":28000,"عطر شعر ومعالج magestic":28000};
+function botSum(o){var t=SHIP,miss=0;botLines(o).forEach(function(x){var m=x.match(/^المنتج : (.+) ، العدد (\d+)$/);if(!m)return;if(RZP[m[1]]==null)miss=1;else t+=RZP[m[1]]*m[2]});return miss?-1:t}
+/* طلب مكرر: نفس الرقم ثبّت من نفس الموبايل خلال 24 ساعة (مثلاً الطلب الأول انرسل لما طلع بنص الخطوات، ورجع ثبّت مرة ثانية) */
+function prevOrder(o){var k="aj_last",p=null;try{p=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}
+  if(p&&p.ph===o.phone&&p.ref!==o.ref&&Date.now()-p.t<864e5)o.prev={ref:p.ref,m:Math.max(1,Math.round((Date.now()-p.t)/6e4)),pg:p.pg||""};
+  try{localStorage.setItem(k,JSON.stringify({ph:o.phone,ref:o.ref,t:Date.now(),pg:LP.name}))}catch(e){}}
 function orderText(o){
-  var B=LP.bundle, q=o.q, ex=o.extra, hp=o.hair?HAIR.price:0, all=o.total+hp;
-  function alf(n){return n%1000===0?(n/1000)+(n/1000>2&&n/1000<11?" الاف":" الف"):money(n)}
-  var prod=orderProd(o);
+  var B=LP.bundle, q=o.q, ex=o.extra, hp=o.hair?HAIR.price:0, all=o.total+hp, pay=all+shipFor(q), bot=botSum(o);
   var rzBase=(B?TIERS[o.sel].price:U*q)+ex.reduce(function(a,s){return a+CAT[s].price},0), rzDisc=rzBase-o.total;
-  var L=["الاسم : "+o.name,"الرقم : "+o.phone].concat(o.phone2?["رقم ثاني : "+o.phone2]:[],["العنوان : "+o.governorate+" "+o.address,"——",
-    "تفاصيل الطلب : طلب جديد من صفحة الهبوط",
-    "المنتج : "+prod,
-    "السعر : "+alf(all)+(rzDisc>0?" (بعد خصم "+alf(rzDisc)+")":"")+(shipFor(q)?" والتوصيل "+alf(SHIP):" والتوصيل مجاني"),
-    "——","ملاحظة : تجربة العطر من خلال التيستر فقط والتأكد من سلامة الطلب"+adRef(),prod,
-    "","━━━━━━━━━━━━","للفريق بس (لا ينسخ):","المجموع عند الاستلام: "+money(all+shipFor(q))+" د.ع · "+unitName(q)+(shipFor(q)?"":" · التوصيل مجاني")+(o.up2?" · ⬆️ زادها من عرض القطعة الثانية":""),"المصدر: صفحة "+LP.name,"🛡️ رقم الضمان: "+wSerial(o),srcLine()].concat(o.phOk?[]:["⚠️ الزبون ما أكد رقمه (طلع قبل التأكيد): تأكدوا من الرقم"]));
-  if(o.cpn){var iP=L.findIndex(function(x){return x.indexOf("السعر : ")===0});L.splice(iP+1,0,"كود الخصم : "+o.cpn.code+" ("+o.cpn.by+") نزل "+alf(o.cpn.off));
-    var iS=L.findIndex(function(x){return x.indexOf("المصدر: ")===0});L.splice(iS+1,0,"🎟️ كود "+o.cpn.code+" · "+o.cpn.by)}
+  var L=[];
+  if(o.prev)L.push("🔁 #طلب_مكرر: نفس الزبون ثبّت طلب "+o.prev.ref+" قبل "+(o.prev.m<90?o.prev.m+" دقيقة":Math.round(o.prev.m/60)+" ساعة")+(o.prev.pg&&o.prev.pg!==LP.name?" (صفحة "+o.prev.pg+")":"")+". هذا الأحدث: نزّلوا واحد بس بعد ما تتأكدون وياه","");
+  L.push(o.name);L=L.concat(botLines(o));L.push(o.phone);if(o.phone2)L.push(o.phone2);
+  L.push(o.governorate+"- "+o.address,"ملاحظة : تجربة العطر من خلال التيستر فقط والتأكد من سلامة الطلب · المبلغ عند الاستلام "+money(pay)+adRef());
+  L.push("","━━━━━━━━━━━━","للفريق بس (لا ينسخ): #طلب_جديد "+o.ref);
+  if(bot<0)L.push("⚠️ منتج اسمه مو بقائمة روزنامة: تأكدوا من المبلغ بروزنامة ("+money(pay)+" د.ع)");else if(bot!==pay)L.push("⚠️ البوت راح يحسبها "+money(bot)+" د.ع، عدّلوا المبلغ بروزنامة إلى "+money(pay)+" د.ع");
+  L.push("المجموع عند الاستلام: "+money(pay)+" د.ع · "+unitName(q)+(shipFor(q)?" · ويه التوصيل":" · التوصيل مجاني")+(rzDisc>0?" · بعد خصم "+money(rzDisc):"")+(o.up2?" · ⬆️ زادها من عرض القطعة الثانية":""));
+  if(o.hair)L.push("عطر الشعر بـ28 الف بدل 58");
+  if(o.cpn)L.push("🎟️ كود "+o.cpn.code+" · "+o.cpn.by+" نزل "+money(o.cpn.off));
+  L.push("الطلب للزبون: "+orderProd(o,1),"المصدر: صفحة "+LP.name,"🛡️ رقم الضمان: "+wSerial(o),srcLine());
+  if(!o.phOk)L.push("⚠️ الزبون ما أكد رقمه (طلع قبل التأكيد): تأكدوا من الرقم");
   return L.join("\n");
 }
 function capiData(v,ids,n){function ck(k){var m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));return m?decodeURIComponent(m[1]):""}var fbc=ck("_fbc");if(!fbc&&SRC.fbclid)fbc="fb.1."+Date.now()+"."+SRC.fbclid;return {fbp:ck("_fbp"),fbc:fbc,ttp:ck("_ttp"),ttclid:SRC.ttclid||"",src:SRC.utm_source||"",ua:navigator.userAgent.slice(0,400),url:location.href.split("#")[0].slice(0,500),value:v,currency:"IQD",ids:ids,n:n}}
-function payload(o){if(!o.ref)o.ref=LP.code+"-"+Date.now().toString(36).toUpperCase();
-  return {kind:"order",page:LP.slug,ref:o.ref,name:o.name,phone:o.phone,phone2:o.phone2||"",governorate:o.governorate,summary:(LP.bundle?[LP.bundle.rz+(o.q>1?" × "+o.q:"")].concat(o.items.slice(BASE.length*o.q).map(function(s){return CAT[s].name})):o.items.map(function(s){return CAT[s].name})).join(" + ")+(o.hair?" + "+hairName(o.hair):"")+(o.cpn?" · كود "+o.cpn.code:""),text:"#طلب_جديد "+o.ref+"\n"+orderText(o),capi:capiData(o.total+(o.hair?HAIR.price:0),o.items.map(function(s){return CAT[s].pid}).concat(o.hair?["hair-"+o.hair]:[]),o.items.length)}}
+function payload(o){if(!o.ref){o.ref=LP.code+"-"+Date.now().toString(36).toUpperCase();prevOrder(o)}
+  return {kind:"order",page:LP.slug,ref:o.ref,name:o.name,phone:o.phone,phone2:o.phone2||"",governorate:o.governorate,summary:botLines(o).map(function(x){return x.replace("المنتج : ","").replace(" ، العدد "," × ")}).join(" + ")+(o.prev?" · 🔁 مكرر "+o.prev.ref:"")+(o.cpn?" · كود "+o.cpn.code:""),text:orderText(o),capi:capiData(o.total+(o.hair?HAIR.price:0),o.items.map(function(s){return CAT[s].pid}).concat(o.hair?["hair-"+o.hair]:[]),o.items.length)}}
 function placeOrder(o){return relay(payload(o)).then(function(j){o.tgid=j&&j.id||0;track("Purchase",{content_ids:o.items.map(function(s){return CAT[s].pid}).concat(o.hair?["hair-"+o.hair]:[]),content_type:"product",value:o.total+(o.hair?HAIR.price:0),currency:"IQD",num_items:o.items.length},{eventID:o.ref})})}
 // مطابقة متقدمة: نعطي البكسل رقم الزبون واسمه ومحافظته لحظة «ثبّت»، والبكسل يشفّرهن بنفسه (SHA-256) قبل ما يطلعن
 var GOV_EN={"بغداد":"baghdad","البصرة":"basra","نينوى":"nineveh","أربيل":"erbil","النجف":"najaf","كربلاء":"karbala","بابل":"babil","ذي قار":"dhiqar","الأنبار":"anbar","ديالى":"diyala","صلاح الدين":"salahaddin","كركوك":"kirkuk","واسط":"wasit","ميسان":"maysan","الديوانية":"diwaniyah","المثنى":"muthanna","السليمانية":"sulaymaniyah","دهوك":"duhok","حلبجة":"halabja"};
