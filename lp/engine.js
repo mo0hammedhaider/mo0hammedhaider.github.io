@@ -359,7 +359,9 @@ function finish(hairId,silent){if(SENT)return;clearTimeout(AUTO);ORDER.hair=hair
   SENT=placeOrder(ORDER).then(function(){clearInterval(LDI);done()}).catch(function(){clearInterval(LDI);SENT=null;
     $("#upSheet").innerHTML='<h3>صار خلل بالاتصال</h3><p class="lead">طلبك ما وصل بعد. جرّب مرة ثانية.</p><button class="add" id="retry">أعد المحاولة</button>';$("#retry").addEventListener("click",function(){finish(hairId)})})}
 // رقم الطلب يروح لنظام الزبائن (Royal CRM) حتى المنتظر الي اشترى ينشال وما يتصلون بيه
-function crm(p){if(TEST)return;try{navigator.sendBeacon("https://cx.luxuryblack.business/api/lp/order",new Blob([JSON.stringify({order_id:p.ref,phone:p.phone,page:p.page||LP.slug,items:p.summary||""})],{type:"text/plain;charset=UTF-8"}))}catch(e){}}
+function plat(){var u=String(SRC.utm_source||"").toLowerCase();return SRC.ttclid||/tik/.test(u)?"tiktok":/snap/.test(u)?"snap":SRC.fbclid||/fb|face|ig|insta|meta/.test(u)?"meta":"direct"}
+/* 2026-12-02 بطلب محمد: نسخة للوحة اللايف ويا المنصة (ميتا/تيك توك) حتى نعرف كل منصة كم طلب جابت */
+function crm(p){if(TEST)return;var b={order_id:p.ref,phone:p.phone,page:p.page||LP.slug,items:p.summary||""};try{navigator.sendBeacon("https://cx.luxuryblack.business/api/lp/order",new Blob([JSON.stringify(b)],{type:"text/plain;charset=UTF-8"}))}catch(e){}try{b.plat=plat();navigator.sendBeacon("https://live.luxuryblack.business/api/lp/order",new Blob([JSON.stringify(b)],{type:"text/plain;charset=UTF-8"}))}catch(e){}}
 function beacon(){if(TEST)return;crm(payload(ORDER));try{SENT=true;BEACONED=true;navigator.sendBeacon(RELAY,new Blob([JSON.stringify(payload(ORDER))],{type:"text/plain;charset=UTF-8"}))}catch(e){}}
 // رجع للصفحة بعد ما انرسل الطلب وهو طالع: نبينله اللي انرسل فعلاً (بدون إرسال ثاني)
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&BEACONED&&ORDER&&!ORDER.shown){clearTimeout(AUTO);clearInterval(LDI);var o=ORDER;track("Purchase",{content_ids:o.items.map(function(s){return CAT[s].pid}),content_type:"product",value:o.total,currency:"IQD",num_items:o.items.length},{eventID:o.ref});done()}});
@@ -506,26 +508,27 @@ function botLines(o){var B=LP.bundle,L=[],cnt={},ord=[];
   (o.extra||[]).forEach(function(s){add((CAT[s]||{}).rz||(CAT[s]||{}).name||s,1)});
   if(o.hair){var n=RZH[o.hair]||hairName(o.hair);cnt[n]=(cnt[n]||0)+1;if(ord.indexOf(n)<0)ord.push(n)}
   ord.forEach(function(n){L.push("المنتج : "+n+" ، العدد "+cnt[n])});return L}
-/* شكد البوت راح يحسبها: سعر روزنامة (final_price) لكل منتج + 5,000 توصيل (مثال الفريق: دمار 68 + اجا الليل 35 + 5 = 108).
+/* شكد البوت راح يحسبها للمواد: سعر روزنامة (final_price) لكل منتج. التوصيل (5,000) البوت يضيفه وحده، فما ينكتب بالمبلغ (محمد 2026-12-03).
    الأسعار منسوخة من روزنامة 2026-12-02؛ إذا تغيّر سعر بروزنامة حدّثه هنا (python3 ~/aljassmi-os/tools/rozenama.py). */
 var RZP={"نبض":115000,"سور":90000,"فساري":88000,"سارفن":78000,"كيفورا":73000,"دمار":68000,"إليت":63000,"اجا الليل":35000,"فزاع الخير":35000,"مخمرية":20000,
   "بورڤون":95000,"داريوس":100000,"كالفيان":85000,"فيرونتي":68000,"نار الليل":90000,"الرقي والانتعاش":108000,"الاغراء المطلق":118000,"الحكاية الكاملة":128000,
   "القلب والقوة":130000,"الهيبة":140000,"الامبراطوريات الاربعة VIP":275000,"التنوع اليومي":295000,"كبار شخصيات الجسمي VVIP":661000,"سطوة الأثر":151000,
   "عطر شعر ومعالج urban":28000,"عطر شعر ومعالج  chic":28000,"عطر شعر ومعالج silky":28000,"عطر شعر ومعالج magestic":28000};
-function botSum(o){var t=SHIP,miss=0;botLines(o).forEach(function(x){var m=x.match(/^المنتج : (.+) ، العدد (\d+)$/);if(!m)return;if(RZP[m[1]]==null)miss=1;else t+=RZP[m[1]]*m[2]});return miss?-1:t}
+function botSum(o){var t=0,miss=0;botLines(o).forEach(function(x){var m=x.match(/^المنتج : (.+) ، العدد (\d+)$/);if(!m)return;if(RZP[m[1]]==null)miss=1;else t+=RZP[m[1]]*m[2]});return miss?-1:t}
 /* طلب مكرر: نفس الرقم ثبّت من نفس الموبايل خلال 24 ساعة (مثلاً الطلب الأول انرسل لما طلع بنص الخطوات، ورجع ثبّت مرة ثانية) */
 function prevOrder(o){var k="aj_last",p=null;try{p=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}
   if(p&&p.ph===o.phone&&p.ref!==o.ref&&Date.now()-p.t<864e5)o.prev={ref:p.ref,m:Math.max(1,Math.round((Date.now()-p.t)/6e4)),pg:p.pg||""};
   try{localStorage.setItem(k,JSON.stringify({ph:o.phone,ref:o.ref,t:Date.now(),pg:LP.name}))}catch(e){}}
 function orderText(o){
-  var B=LP.bundle, q=o.q, ex=o.extra, hp=o.hair?HAIR.price:0, all=o.total+hp, pay=all+shipFor(q), bot=botSum(o);
+  var B=LP.bundle, q=o.q, ex=o.extra, hp=o.hair?HAIR.price:0, all=o.total+hp, pay=all+shipFor(q), bot=botSum(o); /* pay = ويه التوصيل (للفريق)، all = المواد بس (لرسالة البوت) */
   var rzBase=(B?TIERS[o.sel].price:U*q)+ex.reduce(function(a,s){return a+CAT[s].price},0), rzDisc=rzBase-o.total;
   var L=[];
   if(o.prev)L.push("🔁 #طلب_مكرر: نفس الزبون ثبّت طلب "+o.prev.ref+" قبل "+(o.prev.m<90?o.prev.m+" دقيقة":Math.round(o.prev.m/60)+" ساعة")+(o.prev.pg&&o.prev.pg!==LP.name?" (صفحة "+o.prev.pg+")":"")+". هذا الأحدث: نزّلوا واحد بس بعد ما تتأكدون وياه","");
   L.push(o.name);L=L.concat(botLines(o));L.push(o.phone);if(o.phone2)L.push(o.phone2);
-  L.push(o.governorate+"- "+o.address,"ملاحظة : تجربة العطر من خلال التيستر فقط والتأكد من سلامة الطلب · المبلغ عند الاستلام "+money(pay)+adRef());
+  L.push(o.governorate+"- "+o.address,"ملاحظة : تجربة العطر من خلال التيستر فقط والتأكد من سلامة الطلب · المبلغ عند الاستلام "+money(all)+adRef());
   L.push("","━━━━━━━━━━━━","للفريق بس (لا ينسخ): #طلب_جديد "+o.ref);
-  if(bot<0)L.push("⚠️ منتج اسمه مو بقائمة روزنامة: تأكدوا من المبلغ بروزنامة ("+money(pay)+" د.ع)");else if(bot!==pay)L.push("⚠️ البوت راح يحسبها "+money(bot)+" د.ع، عدّلوا المبلغ بروزنامة إلى "+money(pay)+" د.ع");
+  if(bot<0)L.push("⚠️ منتج اسمه مو بقائمة روزنامة: تأكدوا من المبلغ بروزنامة ("+money(all)+" د.ع بدون توصيل)");else if(bot!==all)L.push("⚠️ البوت راح يحسب المواد "+money(bot)+" د.ع، عدّلوها بروزنامة إلى "+money(all)+" د.ع (بدون توصيل)");
+  if(!shipFor(q))L.push("⚠️ التوصيل مجاني: شيلوا الـ5,000 اللي يضيفه البوت");
   L.push("المجموع عند الاستلام: "+money(pay)+" د.ع · "+unitName(q)+(shipFor(q)?" · ويه التوصيل":" · التوصيل مجاني")+(rzDisc>0?" · بعد خصم "+money(rzDisc):"")+(o.up2?" · ⬆️ زادها من عرض القطعة الثانية":""));
   if(o.hair)L.push("عطر الشعر بـ28 الف بدل 58");
   if(o.cpn)L.push("🎟️ كود "+o.cpn.code+" · "+o.cpn.by+" نزل "+money(o.cpn.off));
