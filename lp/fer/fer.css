@@ -285,3 +285,12 @@ html.fer{--iv:#F9F3ED;--br:#604832;--tp:#B0A99A;--deep:#3d2c1d;--deeper:#2b1f14;
 .fer .stage.cine .gsweep::before{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:55%;background:linear-gradient(105deg,transparent 15%,rgba(255,244,205,.5) 50%,transparent 85%);transform:translateX(-130%);animation:ferSweep 6.4s ease-in-out infinite;animation-delay:inherit}
 @keyframes ferSweep{0%{transform:translateX(-130%)}24%{transform:translateX(230%)}100%{transform:translateX(230%)}}
 @media (prefers-reduced-motion:reduce){.fer .stage.cine .glint{animation:none;opacity:.35}.fer .stage.cine .gsweep::before{animation:none;opacity:0}}
+/* 2026-12-05 (محمد): كرت «عطرين سوا» (نبض + فيرونتي) — يتميز بإطار ذهبي متدرج وصورتين للقناني */
+.fer .pcard.duo{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#E6C27A,#9C6B1E 55%,#E6C27A) border-box}
+.fer .pcard.duo.on{box-shadow:0 16px 34px rgba(156,107,30,.22)}
+.fer .pcard.duo.on::before{border-color:#9C6B1E;background:#9C6B1E}
+.fer .pcard.duo .badge{background:linear-gradient(135deg,#B8862E,#7A5216);color:#fff}
+.fer .pcard.duo .duoimg{display:flex;align-items:flex-end;margin-bottom:6px}
+.fer .pcard.duo .duoimg img{width:40px;height:52px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(96,72,50,.22))}
+.fer .pcard.duo .duoimg img+img{margin-inline-start:-10px}
+.fer .pcard.duo .sv{background:#F3E6CC;color:#7A5216}
