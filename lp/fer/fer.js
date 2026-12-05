@@ -42,8 +42,9 @@ if(P)X.box='<section class="fx-pyr" id="box"><div class="wrap head reveal"><div 
   (D.unbox?'<section class="sec fx-unbox" id="unbox">'+vsec(D.unbox,"")+
     (D.unbox.pts?'<div class="wrap"><ul class="ub-pts reveal">'+D.unbox.pts.map(function(p){return'<li><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></li>'}).join("")+'</ul></div>':'')+'</section>':"");
 
+/* 2026-12-05: data-poster بدل poster — صورة الفيديو تتحمّل بس لما يقرب (المحرك يتكفل، نفس ريلز المحرك) */
 /* فيديوهات جوّا أقسام فيرونتي — نفس كلاس .reel مال المحرك حتى يشتغل تلقائي ويطلع الصوت باللمس */
-function reel(r){return'<div class="reel"><video muted loop playsinline preload="none" poster="'+r[0]+'.jpg" src="'+r[0]+'.mp4"></video>'+
+function reel(r){return'<div class="reel"><video muted loop playsinline preload="none" data-poster="'+r[0]+'.jpg" src="'+r[0]+'.mp4"></video>'+
   '<button class="snd" aria-label="الصوت"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg></button>'+
   '<div class="lab"><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></div></div>'}
 function vsec(V,cls){if(!V)return"";return'<div class="vsec '+cls+'"><div class="wrap reveal"><div class="kick">'+esc(V.k)+'</div><h2 class="h2">'+esc(V.h)+'</h2>'+
