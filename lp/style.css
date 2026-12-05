@@ -1,9 +1,9 @@
 /* صفحات هبوط الجسمي — ستايل مشترك. ألوان الهوية ثابتة؛ لون العطر (--ac) لمسات بس. */
-@font-face{font-family:F;src:url(f-itfFatimahArabic-Medium.woff) format("woff");font-weight:500;font-display:swap}
-@font-face{font-family:F;src:url(f-itfFatimahArabic-Bold.woff) format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:F;src:url(f-itfFatimahArabic-Black.woff) format("woff");font-weight:900;font-display:swap}
-@font-face{font-family:M;src:url(f-Montserrat-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
-@font-face{font-family:M;src:url(f-Montserrat-Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:F;src:url(f-itfFatimahArabic-Medium.woff2) format("woff2"),url(f-itfFatimahArabic-Medium.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:F;src:url(f-itfFatimahArabic-Bold.woff2) format("woff2"),url(f-itfFatimahArabic-Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:F;src:url(f-itfFatimahArabic-Black.woff2) format("woff2"),url(f-itfFatimahArabic-Black.woff) format("woff");font-weight:900;font-display:swap}
+@font-face{font-family:M;src:url(f-Montserrat-SemiBold.woff2) format("woff2"),url(f-Montserrat-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:M;src:url(f-Montserrat-Bold.woff2) format("woff2"),url(f-Montserrat-Bold.woff) format("woff");font-weight:700;font-display:swap}
 :root{
   --iv:#F9F3ED;--br:#604832;--tp:#B0A99A;--deep:#3d2c1d;--deeper:#2b1f14;--ink:#4a3826;--muted:#8a7764;
   --line:rgba(96,72,50,.14);--card:#fffdfa;--ok:#3d6b45;

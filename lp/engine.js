@@ -42,7 +42,11 @@ if(LP.selAt&&TIERS[LP.selAt])SEL=LP.selAt;
 /* 2026-12-03 (محمد): LP.xNoShip = إضافة عطر ثاني تعطي الخصم بس، بلا توصيل مجاني (نبض) */
 function shipFor(q){return (LP.freeShipQ&&q>=LP.freeShipQ)||(LP.xFlat&&EXTRA.length&&!LP.xNoShip)?0:SHIP}
 function qty(){return TIERS[SEL].q}
-function items(){var a=[];for(var i=0;i<qty();i++)a=a.concat(BASE);return a.concat(EXTRA)}
+/* 2026-12-05 (محمد): كرت «عطرين سوا» (tier.with=[عطر ثاني من CAT] + tier.was): العطر نفسه + عطر ثاني بسعر واحد (نبض + فيرونتي). بلا with الصفحات ما تتأثر */
+function tWith(t){return (t&&t.with)||[]}
+function tWas(t){return t.was||W*t.q}
+function tName(t){return t&&t.with?(t.title||unitName(t.q)):unitName(t?t.q:1)}
+function items(){var a=[];for(var i=0;i<qty();i++)a=a.concat(BASE);return a.concat(tWith(TIERS[SEL])).concat(EXTRA)}
 function sum(){return items().reduce(function(a,s){return a+(CAT[s]?CAT[s].price:0)},0)}
 function exSum(){return EXTRA.reduce(function(a,s){return a+CAT[s].price},0)}
 function total(){return total0()-cpnOff()}
@@ -59,7 +63,7 @@ document.documentElement.style.setProperty("--ac",LP.theme.ac);
 document.documentElement.style.setProperty("--acs",LP.theme.acs);
 var A=[];
 A.push('<div class="ticker" aria-hidden="true"><div class="t">'+[0,1,2].map(function(){return["تجرّب التستر قبل لا تدفع","ضمان 7 أيام استبدال واسترجاع","توصيل لكل المحافظات 5,000","بغداد خلال 18 ساعة","الدفع عند الاستلام"].map(function(t){return"<span>"+t+"</span>"}).join("")}).join("")+'</div></div>');
-A.push('<header class="wrap hdr"><img src="../lp/logo.png" alt="الجسمي"><b>دار الجسمي للعطور</b></header>');
+A.push('<header class="wrap hdr"><img src="../lp/logo.webp" width="34" height="30" alt="الجسمي"><b>دار الجسمي للعطور</b></header>');
 
 // الهيرو
 var V2=!!LP.v2; // 2026-11-22: ترتيب مبسّط (الهيبة أولاً): سعر بلوحات + 3 ضمانات تحت السعر + ختم الضمان الذهبي + دليل
@@ -159,7 +163,7 @@ var FAQ=[["ما أكدر أشمّه من الموبايل… شلون أعرف �
 if(LP.faqOnly) FAQ=LP.faq;
 A.push('<section class="sec" id="faq"><div class="wrap"><div class="kick">قبل لا تطلب</div><h2 class="h2">أسئلة تدور براسك</h2><div style="margin-top:14px">'+FAQ.map(function(q,i){return'<details class="qa"'+(i===0?" open":"")+'><summary>'+q[0]+'<i></i></summary><p>'+q[1]+'</p></details>'}).join("")+'</div><a class="cta" href="#order" data-go>اطلب '+esc(LP.name)+'</a></div></section>');
 
-A.push('<footer class="foot"><div class="wrap"><img src="../lp/logo-light.png" alt="الجسمي"><b>دار الجسمي للعطور</b><p>العطر تجربة، مو اختيار.</p>'+(LP.contact?'<p class="fc">فرع المنصور: مقابل مول المنصور<br>الشركة الرئيسية: الكرادة خارج، مقابل نادي الهندية<br><a href="tel:'+LP.contact.phone+'" class="n">'+LP.contact.phone+'</a> · <a href="'+LP.contact.ig+'" target="_blank" rel="noopener">انستغرام</a></p>':"")+'<div class="others">'+(window.PAGES||[]).filter(function(p){return p[0]!==LP.slug}).map(function(p){return'<a href="../'+p[0]+'/">'+p[1]+'</a>'}).join("")+'</div></div></footer>');
+A.push('<footer class="foot"><div class="wrap"><img src="../lp/logo-light.webp" width="49" height="44" loading="lazy" alt="الجسمي"><b>دار الجسمي للعطور</b><p>العطر تجربة، مو اختيار.</p>'+(LP.contact?'<p class="fc">فرع المنصور: مقابل مول المنصور<br>الشركة الرئيسية: الكرادة خارج، مقابل نادي الهندية<br><a href="tel:'+LP.contact.phone+'" class="n">'+LP.contact.phone+'</a> · <a href="'+LP.contact.ig+'" target="_blank" rel="noopener">انستغرام</a></p>':"")+'<div class="others">'+(window.PAGES||[]).filter(function(p){return p[0]!==LP.slug}).map(function(p){return'<a href="../'+p[0]+'/">'+p[1]+'</a>'}).join("")+'</div></div></footer>');
 A.push('<div class="sticky" id="sticky"><div class="in"><div class="pr"><small id="stLab">'+esc(LP.name)+'</small><b><span id="stPr"></span> <small>د.ع</small></b></div><a class="go" href="#order" data-go>'+(V2?'اطلب هسه<small>تدفع عند الاستلام</small>':'اطلب هسه')+'</a></div></div><div class="modal" id="up"><div class="sheet" id="upSheet"></div></div>');
 if(LP.formEarly&&iBox>=0&&iOrd>iBox){var OS=A.splice(iOrd,1)[0];A.splice(iBox+1,0,OS)} // 2026-11-24: الفورم بعد شرح العطور مباشرة (92% ما يوصلون للفورم بالشاشة 7)
 document.getElementById("app").innerHTML=A.join("");
@@ -234,28 +238,28 @@ function nextSave(){var n=items().length;if(LP.xFlat)return EXTRA.length?0:LP.xF
 /* سطر صغير تحت الكرت: «الثانية بـ57,000» + «التوصيل مجاني» (من نفس الأسعار، صادق) */
 function tAdd(t,inTier){var a=[];if(t.add)a.push(esc(t.add));if(LP.freeShipQ&&t.q>=LP.freeShipQ)a.push("التوصيل مجاني");if(!a.length)return"";return inTier?'<span class="save">'+a.join(" · ")+'</span>':a.map(function(x,k){return'<span class="nx'+(k===a.length-1&&LP.freeShipQ&&t.q>=LP.freeShipQ?" fs":"")+'">'+x+'</span>'}).join("")}
 function paintCart(){var n=items().length,d=disc(),T=TIERS[SEL];
-  $("#tiers").innerHTML=TIERS.map(function(t,i){var sv=W*t.q-t.price;return'<button type="button" class="tier'+(i===SEL?" on":"")+(LP.hl&&i===LP.badgeAt?" hl":"")+'" data-i="'+i+'">'+(LP.badge!==undefined?(LP.badge&&i===LP.badgeAt?'<span class="badge">'+LP.badge+'</span>':""):TIERS.length===3&&i===1?'<span class="badge">الأكثر طلباً</span>':"")+
-    '<span class="rd"></span><span class="tt"><b>'+unitName(t.q)+'</b><span>'+(t.sub||(t.q===1?(LP.bundle?esc(LP.bundle.contents):"بسعره"):t.q===2?"وحدة إلك ووحدة هدية":"إلك ولعائلتك"))+'</span>'+(sv&&!LP.noSave?'<span class="save">توفّر '+money(sv)+' د.ع</span>':"")+tAdd(t,1)+'</span><span class="tp">'+(sv?'<s>'+money(W*t.q)+'</s>':"")+'<b>'+money(t.price)+'</b></span></button>'}).join("");
+  $("#tiers").innerHTML=TIERS.map(function(t,i){var sv=tWas(t)-t.price;return'<button type="button" class="tier'+(i===SEL?" on":"")+(LP.hl&&i===LP.badgeAt?" hl":"")+(t.with?" duo":"")+'" data-i="'+i+'">'+(t.badge?'<span class="badge">'+esc(t.badge)+'</span>':LP.badge!==undefined?(LP.badge&&i===LP.badgeAt?'<span class="badge">'+LP.badge+'</span>':""):TIERS.length===3&&i===1?'<span class="badge">الأكثر طلباً</span>':"")+
+    '<span class="rd"></span><span class="tt"><b>'+tName(t)+'</b><span>'+(t.sub||(t.q===1?(LP.bundle?esc(LP.bundle.contents):"بسعره"):t.q===2?"وحدة إلك ووحدة هدية":"إلك ولعائلتك"))+'</span>'+(sv&&!LP.noSave?'<span class="save">توفّر '+money(sv)+' د.ع</span>':"")+tAdd(t,1)+'</span><span class="tp">'+(sv?'<s>'+money(tWas(t))+'</s>':"")+'<b>'+money(t.price)+'</b></span></button>'}).join("");
   $$(".tier").forEach(function(b){b.addEventListener("click",function(){SEL=+b.dataset.i;PICKED=true;paintCart()})});
   var ns=nextSave(), full=EXTRA.length>=3;
   $("#pickH").textContent=EXTRA.length?"تريد تضيف عطر ثاني بعد؟":"تريد تضيف عطر ثاني ويّا طلبك؟";
   $("#pickL").innerHTML=full?"وصلت أعلى عدد إضافات بالطلب.":LP.xFlat?(EXTRA.length?'✓ انحسبلك خصم <b class="n">'+money(LP.xFlat)+'</b> د.ع'+(LP.xNoShip?'':' والتوصيل صار مجاني')+'. تكدر تضيف بعد بسعر العرض.':'ضيف أي عطر من هنا ويّا طلبك، وينزل المجموع <b class="n">'+money(LP.xFlat)+'</b> د.ع'+(LP.xNoShip?'':' والتوصيل يصير مجاني')+'.'):'كل عطر تضيفه ينزل المجموع. العطر الجاي ينزله <b class="n">'+money(ns)+'</b> د.ع إضافية.';
   $("#picks").style.display=full?"none":"flex";
-  $("#picks").innerHTML=Object.keys(CAT).filter(function(s){return BASE.indexOf(s)<0&&!CAT[s].noPick&&!(LP.xFlat&&EXTRA.indexOf(s)>=0)}).map(function(s){var c=CAT[s];return'<button type="button" class="pk" data-add="'+s+'"><img loading="lazy" src="'+c.img+'" alt=""><b>'+esc(c.name)+'</b><span>'+esc(c.line)+'</span><div class="pp n">'+(LP.xFlat&&c.was>c.price?'<s>'+money(c.was)+'</s> ':"")+money(c.price)+'</div><span class="ad">'+(ns?'+ ضيف وخصم '+money(ns):'+ ضيف')+'</span></button>'}).join("");
+  $("#picks").innerHTML=Object.keys(CAT).filter(function(s){return BASE.indexOf(s)<0&&tWith(T).indexOf(s)<0&&!CAT[s].noPick&&!(LP.xFlat&&EXTRA.indexOf(s)>=0)}).map(function(s){var c=CAT[s];return'<button type="button" class="pk" data-add="'+s+'"><img loading="lazy" src="'+c.img+'" alt=""><b>'+esc(c.name)+'</b><span>'+esc(c.line)+'</span><div class="pp n">'+(LP.xFlat&&c.was>c.price?'<s>'+money(c.was)+'</s> ':"")+money(c.price)+'</div><span class="ad">'+(ns?'+ ضيف وخصم '+money(ns):'+ ضيف')+'</span></button>'}).join("");
   $$("#picks [data-add]").forEach(function(b){b.addEventListener("click",function(){addExtra(b.dataset.add)})});
   $("#chosen").innerHTML=EXTRA.map(function(s,i){return'<span class="ch"><img src="'+CAT[s].img+'" alt="">'+esc(CAT[s].name)+'<button type="button" data-rm="'+i+'" aria-label="شيل">×</button></span>'}).join("");
   $$("[data-rm]").forEach(function(b){b.addEventListener("click",function(){EXTRA.splice(+b.dataset.rm,1);paintCart()})});
-  var mainLine=LP.bundle?'<div><span>'+esc(LP.bundle.rz)+(T.q>1?" × "+T.q:"")+'</span><span class="n">'+(LP.noSave&&T.price<W*T.q?'<s class="was">'+money(W*T.q)+'</s> '+money(T.price):money(W*T.q))+'</span></div>':'<div><span>'+esc(LP.name)+(T.q>1?" × "+T.q:"")+'</span><span class="n">'+money(U*T.q)+'</span></div>';
+  var mainLine=LP.bundle?'<div><span>'+(T.with?esc(tName(T)):esc(LP.bundle.rz)+(T.q>1?" × "+T.q:""))+'</span><span class="n">'+(LP.noSave&&T.price<tWas(T)?'<s class="was">'+money(tWas(T))+'</s> '+money(T.price):money(tWas(T)))+'</span></div>':'<div><span>'+esc(LP.name)+(T.q>1?" × "+T.q:"")+'</span><span class="n">'+money(U*T.q)+'</span></div>';
   var exLines=EXTRA.map(function(s){return'<div><span>'+esc(CAT[s].name)+'</span><span class="n">'+money(CAT[s].price)+'</span></div>'}).join("");
-  var shownDisc=LP.bundle?(LP.xFlat?0:xOff())+W*T.q-T.price:d, wasAll=LP.bundle?W*T.q+(LP.xFlat?exWas():exSum()):sum(), saved=wasAll-total();
+  var shownDisc=LP.bundle?(LP.xFlat?0:xOff())+tWas(T)-T.price:d, wasAll=LP.bundle?tWas(T)+(LP.xFlat?exWas():exSum()):sum(), saved=wasAll-total();
   if(LP.xFlat&&xOff())exLines+='<div class="sv"><span>خصم إضافة عطر ثاني</span><span class="n">−'+money(xOff())+'</span></div>';
   $("#osum").innerHTML=mainLine+exLines+(shownDisc&&!LP.noSave?'<div class="sv"><span>'+(LP.bundle&&LP.bundle.was?"توفيرك":"الخصم ("+n+" عطور)")+'</span><span class="n">−'+money(shownDisc)+'</span></div>':"")+(CPN?'<div class="sv"><span>كود الخصم '+esc(CPN.code)+'</span><span class="n">−'+money(CPN.off)+'</span></div>':"")+'<div><span>التوصيل</span><span class="n">'+(shipFor(qty())?money(SHIP):'<s class="was">'+money(SHIP)+'</s> مجاني')+'</span></div><div class="tot"><span>المجموع عند الاستلام</span><span><span class="n">'+money(total()+shipFor(qty()))+'</span> د.ع</span></div>';
-  if($("#pp")){$("#pp").innerHTML=TIERS.map(function(t,i){var sv=W*t.q-t.price;return'<button type="button" class="pcard'+(i===SEL?" on":"")+(LP.hl&&i===LP.badgeAt?" hl":"")+'" data-i="'+i+'">'+(LP.badge&&i===LP.badgeAt?'<span class="badge">'+LP.badge+'</span>':"")+
-      '<span class="pl"><b>'+(t.title||unitName(t.q))+'</b><small>'+(t.sub||"")+'</small></span><span class="pv">'+(sv&&!V2?'<s class="n">'+money(W*t.q)+'</s>':"")+'<span class="big"><span class="n">'+money(t.price)+'</span> <small>د.ع</small></span>'+(sv&&V2?'<span class="was">'+(LP.wasWord||"سابقاً")+' <s class="n">'+money(W*t.q)+'</s></span>':"")+(t.q>1&&!LP.noSave&&!LP.noPer?'<span class="per">'+(LP.perWord||"الباقة الوحدة بـ")+'<b class="n">'+money(t.price/t.q)+'</b></span>':"")+'</span>'+(sv&&!LP.noSave?'<span class="sv">توفّر <b class="n">'+money(sv)+'</b> د.ع</span>':"")+tAdd(t,0)+'</button>'}).join("");
+  if($("#pp")){$("#pp").innerHTML=TIERS.map(function(t,i){var sv=tWas(t)-t.price;return'<button type="button" class="pcard'+(i===SEL?" on":"")+(LP.hl&&i===LP.badgeAt?" hl":"")+(t.with?" duo":"")+'" data-i="'+i+'">'+(t.badge?'<span class="badge">'+esc(t.badge)+'</span>':LP.badge&&i===LP.badgeAt?'<span class="badge">'+LP.badge+'</span>':"")+
+      '<span class="pl">'+(t.with?'<span class="duoimg"><img loading="lazy" src="'+esc(LP.img.btl)+'" alt="">'+t.with.map(function(s){return'<img loading="lazy" src="'+esc((CAT[s]||{}).img||"")+'" alt="">'}).join("")+'</span>':"")+'<b>'+(t.title||unitName(t.q))+'</b><small>'+(t.sub||"")+'</small></span><span class="pv">'+(sv&&!V2?'<s class="n">'+money(tWas(t))+'</s>':"")+'<span class="big"><span class="n">'+money(t.price)+'</span> <small>د.ع</small></span>'+(sv&&V2?'<span class="was">'+(LP.wasWord||"سابقاً")+' <s class="n">'+money(tWas(t))+'</s></span>':"")+(t.q>1&&!LP.noSave&&!LP.noPer?'<span class="per">'+(LP.perWord||"الباقة الوحدة بـ")+'<b class="n">'+money(t.price/t.q)+'</b></span>':"")+'</span>'+(sv&&!LP.noSave?'<span class="sv">توفّر <b class="n">'+money(sv)+'</b> د.ع</span>':"")+tAdd(t,0)+'</button>'}).join("");
     $$("#pp .pcard").forEach(function(b){b.addEventListener("click",function(){SEL=+b.dataset.i;PICKED=true;paintCart();goOrder()})})}
   if($("#hNow"))$("#hNow").textContent=money(total());
-  if($("#hNote"))$("#hNote").innerHTML=(n<=BASE.length)?(LP.priceNote||"")+(LP.bundle?"":'<br>عطرين بخصم <b class="n">18,000</b> · 3 بخصم <b class="n">40,000</b>'):'<s class="was n">'+money(wasAll)+'</s>'+(LP.bundle?unitName(T.q)+(EXTRA.length?" + "+EXTRA.length+(EXTRA.length>1?" عطور":" عطر"):""):n+' عطور بالطلب')+(LP.noSave?'':' · وفّرت <b class="n">'+money(saved)+'</b>');
-  $("#stPr").textContent=money(total());$("#stLab").textContent=n<=BASE.length?LP.name:(LP.bundle?unitName(T.q)+(LP.xFlat?" + "+(EXTRA.length===1?"عطر":EXTRA.length===2?"عطرين":EXTRA.length+" عطور"):""):n+" عطور")+(LP.xFlat&&xOff()?" · خصم "+money(xOff())+(LP.xNoShip?"":" · توصيل مجاني"):LP.noSave?"":" · وفّرت "+money(saved));if(CPN)$("#stLab").textContent+=" · كود "+CPN.code;
+  if($("#hNote"))$("#hNote").innerHTML=(n<=BASE.length)?(LP.priceNote||"")+(LP.bundle?"":'<br>عطرين بخصم <b class="n">18,000</b> · 3 بخصم <b class="n">40,000</b>'):'<s class="was n">'+money(wasAll)+'</s>'+(LP.bundle?tName(T)+(EXTRA.length?" + "+EXTRA.length+(EXTRA.length>1?" عطور":" عطر"):""):n+' عطور بالطلب')+(LP.noSave?'':' · وفّرت <b class="n">'+money(saved)+'</b>');
+  $("#stPr").textContent=money(total());$("#stLab").textContent=n<=BASE.length?LP.name:(LP.bundle?tName(T)+(LP.xFlat&&EXTRA.length?" + "+(EXTRA.length===1?"عطر":EXTRA.length===2?"عطرين":EXTRA.length+" عطور"):""):n+" عطور")+(LP.xFlat&&xOff()?" · خصم "+money(xOff())+(LP.xNoShip?"":" · توصيل مجاني"):LP.noSave?"":" · وفّرت "+money(saved));if(CPN)$("#stLab").textContent+=" · كود "+CPN.code;
   if(LP.selAt&&!PICKED&&!EXTRA.length){$("#stPr").textContent=money(TIERS[0].price);$("#stLab").textContent=LP.name+" · يبدأ من"}
 }
 paintCart();
@@ -326,7 +330,7 @@ function showCheck(){clearTimeout(AUTO);
 /* 2026-12-01 (محمد): فيرونتي: اللي اختار قطعة وحدة، بعد تأكيد الرقم، نعرض عليه الثانية مرة وحدة. صادق: الثانية = سعر القطعتين ناقص المفرد، والتوصيل يصير مجاني */
 function tIdx(q){var k=-1;TIERS.forEach(function(t,i){if(t.q===q&&k<0)k=i});return k}
 function showUpsell(){var i1=tIdx(1),i2=tIdx(2);
-  if(!LP.upQ2||ORDER.q!==1||ORDER.q2seen||i1<0||i2<0||EXTRA.length)return showHair();ORDER.q2seen=1;
+  if(!LP.upQ2||ORDER.q!==1||ORDER.q2seen||i1<0||i2<0||EXTRA.length||tWith(TIERS[ORDER.sel]).length)return showHair();ORDER.q2seen=1;
   var p2=TIERS[i2].price,now=ORDER.total+shipFor(1),nw=p2-cpnOff()+shipFor(2),more=nw-now;
   $("#upSheet").innerHTML='<p class="uq-ok"><i>✓</i> رقمك تأكد</p><h3 class="uq-h">'+esc(LP.upQ2.h||"تخليها قطعتين؟")+'</h3><p class="uq-l">القطعة الثانية بـ<b class="n">'+money(p2-TIERS[i1].price)+'</b>'+(shipFor(2)?"":"، والتوصيل يصير مجاني")+'. '+esc(LP.upQ2.l||"")+'</p><hr class="uq-hr">'+
    '<p class="uq-now"><span class="n" dir="ltr">+'+money(more)+'</span> د.ع بس</p>'+
@@ -496,6 +500,7 @@ function hairName(id){var h=HAIR.items.filter(function(x){return x.id===id})[0];
 function orderProd(o,cust){var B=LP.bundle,q=o.q,ex=o.extra||[];
   function rz(s){var c=CAT[s];return (c&&(cust?c.name||c.rz:c.rz||c.name))||s}
   var P=[(B?((cust?LP.name:B.rz)||LP.name)+(B.contents&&B.items.length>1?" ("+B.contents+")":""):rz(LP.slug)||LP.name)+(q>1?" × "+q:"")];
+  tWith(TIERS[o.sel]).forEach(function(s){P.push(rz(s))});
   var cnt={};ex.forEach(function(s){cnt[s]=(cnt[s]||0)+1});Object.keys(cnt).forEach(function(s){P.push(rz(s)+(cnt[s]>1?" × "+cnt[s]:""))});
   if(o.hair)P.push(hairName(o.hair)+(cust?"":" (بـ28 الف بدل 58)"));
   return P.join(" + ")}
@@ -508,6 +513,7 @@ function rzN(n){n=String(n||"").split("||")[0].trim();return RZN[n]||n}
 function botLines(o){var B=LP.bundle,L=[],cnt={},ord=[];
   function add(n,k){n=rzN(n);if(!cnt[n]){cnt[n]=0;ord.push(n)}cnt[n]+=k}
   add(B?(B.rz||LP.name):((CAT[LP.slug]||{}).rz||LP.name),o.q);
+  tWith(TIERS[o.sel]).forEach(function(s){add((CAT[s]||{}).rz||(CAT[s]||{}).name||s,1)});
   (o.extra||[]).forEach(function(s){add((CAT[s]||{}).rz||(CAT[s]||{}).name||s,1)});
   if(o.hair){var n=RZH[o.hair]||hairName(o.hair);cnt[n]=(cnt[n]||0)+1;if(ord.indexOf(n)<0)ord.push(n)}
   ord.forEach(function(n){L.push("المنتج : "+n+" ، العدد "+cnt[n])});return L}
@@ -532,7 +538,7 @@ function orderText(o){
   L.push("","━━━━━━━━━━━━","للفريق بس (لا ينسخ): #طلب_جديد "+o.ref);
   if(bot<0)L.push("⚠️ منتج اسمه مو بقائمة روزنامة: تأكدوا من المبلغ بروزنامة ("+money(all)+" د.ع بدون توصيل)");else if(bot!==all)L.push("⚠️ البوت راح يحسب المواد "+money(bot)+" د.ع، عدّلوها بروزنامة إلى "+money(all)+" د.ع (بدون توصيل)");
   if(!shipFor(q))L.push("⚠️ التوصيل مجاني: شيلوا الـ5,000 اللي يضيفه البوت");
-  L.push("المجموع عند الاستلام: "+money(pay)+" د.ع · "+unitName(q)+(shipFor(q)?" · ويه التوصيل":" · التوصيل مجاني")+(rzDisc>0?" · بعد خصم "+money(rzDisc):"")+(o.up2?" · ⬆️ زادها من عرض القطعة الثانية":""));
+  L.push("المجموع عند الاستلام: "+money(pay)+" د.ع · "+tName(TIERS[o.sel])+(shipFor(q)?" · ويه التوصيل":" · التوصيل مجاني")+(rzDisc>0?" · بعد خصم "+money(rzDisc):"")+(o.up2?" · ⬆️ زادها من عرض القطعة الثانية":""));
   if(o.hair)L.push("عطر الشعر بـ28 الف بدل 58");
   if(o.cpn)L.push("🎟️ كود "+o.cpn.code+" · "+o.cpn.by+" نزل "+money(o.cpn.off));
   L.push("الطلب للزبون: "+orderProd(o,1),"المصدر: صفحة "+LP.name,"🛡️ رقم الضمان: "+wSerial(o),srcLine());
