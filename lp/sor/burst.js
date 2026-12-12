@@ -216,5 +216,6 @@ function init(){
     if(document.hidden){if(show&&!v.paused){held=true;v.pause()}}
     else if(held){held=false;ov.style.display="block";var r=v.play();if(r&&r.catch)r.catch(function(){});if(!raf)raf=requestAnimationFrame(frame)}});
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(init,0)});else setTimeout(init,0);
+/* 2026-12-12 سرعة: كل شي (البوستر، ing.webp، القياسات) يبدي بعد load، حتى ما يزاحم صورة الهيرو ولا أول رسم. القنينة بالصورة تبقى لحد ما الفيديو يجهز */
+if(document.readyState==="complete")setTimeout(init,0);else addEventListener("load",function(){setTimeout(init,0)});
 })();
