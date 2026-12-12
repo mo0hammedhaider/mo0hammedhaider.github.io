@@ -59,6 +59,12 @@ function disc(){return sum()-total()}
 function unitName(q){if(LP.units&&LP.units[q-1])return LP.units[q-1];return LP.bundle?(q===1?"عرض واحد":q===2?"عرضين":q+" عروض"):(q===1?"عطر واحد":q===2?"عطرين":q+" عطور")}
 
 /* ===== البناء ===== */
+/* 2026-12-12 سرعة (محمد «ولا صفحة بطيئة»): html.cvo = الأقسام تحت الهيرو ما تنرسم قبل أول رسم (content-visibility بـ style.css).
+   تنشال بعد load، أو أول ضغطة بأي مكان (قبل ما زر «اطلب» ينزل)، حتى النزول للفورم يبقى بالضبط. إذا الرابط بيه #قسم ما نشغّلها */
+if(!location.hash)(function(){var h=document.documentElement,off=function(){h.classList.remove("cvo");document.removeEventListener("click",off,true)};
+  h.classList.add("cvo");document.addEventListener("click",off,true);
+  var later=function(){(window.requestIdleCallback||function(f){setTimeout(f,200)})(off,{timeout:1500})};
+  if(document.readyState==="complete")later();else addEventListener("load",later)})();
 document.documentElement.style.setProperty("--ac",LP.theme.ac);
 document.documentElement.style.setProperty("--acs",LP.theme.acs);
 var A=[];

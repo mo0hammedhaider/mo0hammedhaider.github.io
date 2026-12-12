@@ -499,3 +499,5 @@ section{position:relative}
 @keyframes fxShine{0%{background-position:120% 0;opacity:1}100%{background-position:-20% 0;opacity:1}}
 @media (prefers-reduced-motion:reduce){.shine1 .pcard.hl::after{animation:none}}
 .tier.hl{border-color:#C9962F}
+/* 2026-12-12 سرعة: engine.js يحط html.cvo لحد load أو أول ضغطة: الأقسام تحت الهيرو ما تنحسب ولا تنرسم قبل أول رسم */
+html.cvo #app>section:not(.hero),html.cvo #app>footer{content-visibility:auto;contain-intrinsic-size:auto 800px}
