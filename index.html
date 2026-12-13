@@ -22,6 +22,15 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .en{font-family:M,sans-serif;font-weight:600;direction:ltr;unicode-bidi:isolate;letter-spacing:.2em;font-size:10px}
 .pr{white-space:nowrap}
 #gl{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;touch-action:pan-y;z-index:0}
+#hv{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;object-fit:cover;z-index:0;pointer-events:none;background:#E9DFD2}
+.nogl #hv{display:none}
+#hs{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;object-fit:cover;z-index:0;pointer-events:none;opacity:0}
+.vm #gl{visibility:hidden}.nogl #hs,.nogl #rv,.nogl #sunl{display:none}
+#hbw{position:fixed;left:0;top:0;z-index:1;pointer-events:none;display:none}.vm #hbw{display:block}#hbw img{position:absolute;inset:0;width:100%;height:100%;opacity:0}#hbw .b{will-change:transform,opacity}
+#rv{position:fixed;left:0;top:0;z-index:1;pointer-events:none;display:none}.vm #rv{display:block}
+#rv .in{position:absolute;inset:0;background-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%;clip-path:inset(0 0 100% 0)}
+#rv .gd{position:absolute;left:-30%;right:-30%;height:2px;top:0;opacity:0;background:linear-gradient(90deg,transparent,#FFD08A 30%,#FFF1D6 50%,#FFD08A 70%,transparent);box-shadow:0 0 14px 4px rgba(255,200,120,.55);transition:opacity .25s}
+#sunl{position:fixed;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;opacity:0;display:none}.vm #sunl{display:block}
 #vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(60,40,20,.28) 100%)}
 #grain{position:fixed;inset:-50%;pointer-events:none;z-index:1;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
 @keyframes gr{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
@@ -269,15 +278,16 @@ footer .wa svg .ph{fill:#E2BC72;stroke:none}
 .bc>div:not(.bi):not(.ca){padding:14px 16px 0}.bc .ca{padding:6px 16px 14px;margin:0}.bc .bs{top:10px;left:auto;right:12px}
 @media (prefers-reduced-motion:reduce){#grain,.hint i,.sw b:after{animation:none}}
 @media (min-width:900px){#p0{top:12vh}.pn p{font-size:19px}}
-</style></head><body>
+</style><link rel="preload" as="image" href="./home/v/s/000.webp" fetchpriority="high">
+</head><body>
 <div id="load"><img src="./lp/logo.webp" alt="دار الجسمي"><div class="bar"><i id="lbar"></i></div></div>
 <div id="fb"></div>
-<canvas id="gl" aria-label="ممر أقواس دار الجسمي"></canvas><div id="vig"></div><div id="grain"></div>
+<canvas id="gl" aria-label="ممر أقواس دار الجسمي"></canvas><canvas id="hv" width="600" height="1067" style="background:#E9DFD2 url(./home/v/s/000.webp) center/cover no-repeat" data-seq="./home/v/s/" data-n="121" data-side="./home/v/side.json" aria-hidden="true"></canvas><img id="hs" alt="" aria-hidden="true" data-src="./home/v/nabd-end.webp"><div id="hbw" aria-hidden="true"><img class="s" alt="" data-src="./home/v/nabd-sh.webp"><img class="b" alt="" data-src="./home/v/nabd-btl.webp"></div><div id="rv" aria-hidden="true"><i class="in"></i><b class="gd"></b></div><div id="sunl"></div><div id="vig"></div><div id="grain"></div>
 <div id="top"><img src="./lp/logo.webp" alt="دار الجسمي"></div>
 <div class="ui" aria-live="polite">
- <div class="pn" id="p0"><img src="./lp/logo.webp" alt=""><h1>دار الجسمي</h1><p style="font-size:21px;font-weight:700;color:#4A3A2B">اكتشف عطورنا</p><span class="en">ALJASSMI · HOUSE OF PERFUME</span></div>
+ <div class="pn" id="p0"><img src="./lp/logo.webp" alt=""><h1>دار الجسمي</h1><p style="font-size:21px;font-weight:700;color:#4A3A2B">اكتشف عطورنا</p><p style="font-size:14px;color:#6B5844;margin-top:4px">دوس على أي عطر وتعرّف عليه</p><span class="en">ALJASSMI · HOUSE OF PERFUME</span></div>
  <div class="pn" id="p1"><h2>الشمس بإيدك</h2><p>مرّر إصبعك يمين ويسار، وشوف الضوء يمشي على الحجر.</p><div class="sw"><b></b></div></div>
- <div class="pn" id="p2"><h2>كل عطر بقوسه</h2><p>دوس على أي قنينة وتعرّف عليها.</p></div>
+ <div class="pn" id="p2"><h2>كل خطوة أقرب</h2><p>بآخر الممر، نبض ينتظرك.</p></div>
  <div class="pn" id="p3"><h2 id="h3n"></h2><p id="h3w"></p><span class="en" id="h3e"></span></div>
  <div class="pn" id="p4"><h2>شوف شنو داخل <span id="h4n"></span></h2><p>انزل ويا خط الذهب.</p></div>
  <div class="hint" id="hint">اسحب لفوك، وادخل<i></i></div>
@@ -608,7 +618,10 @@ sun.target.position.set(0,0,3);S.add(sun,sun.target);
 const fill=new THREE.DirectionalLight(0xFFE9D2,.38);fill.position.set(2,4,20);S.add(fill);
 const man=new THREE.LoadingManager(),TL=new THREE.TextureLoader(man);
 man.onProgress=(u,a,b)=>{$("#lbar").style.width=(a/b*100)+"%"};
-const ld=(u,srgb=true)=>{const t=TL.load(u);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();return t};
+// بوضع الفيديو: صور الـ3D (احتياط) تتأجل لحد ما يخلص تحميل الممر، حتى ما تزاحمه
+const LZ=[],LZON=!document.documentElement.classList.contains("nogl");
+const ldRun=()=>{LZ.splice(0).forEach(([t,u])=>{const im=new Image();im.onload=()=>{t.image=im;t.needsUpdate=true;try{R.shadowMap.needsUpdate=true}catch(e){}};im.src=u})};
+const ld=(u,srgb=true)=>{let t;if(LZON){t=new THREE.Texture();LZ.push([t,u])}else t=TL.load(u);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();return t};
 const BT={};[HERO,...SIDE].forEach(id=>BT[id]=ld(P[id].img));const INT=ld(AH+HERO+"-in.webp");
 // خامات حقيقية مصورة (Poly Haven CC0): حجر جيري بلوكات + حجر ناعم للإطارات، ملونة بـ src/home10_real.py
 const MH="./home/m/",rp=(t,x,y)=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(x,y);return t};
@@ -690,13 +703,50 @@ const hc=new THREE.Vector3(0,HB.base+HB.h/2,-9.2);
 // الحالة
 let tT=0,tC=0,sT=-.5,sC=-.85,yaw=0,yawT=0,intro=0,t0=performance.now(),last=t0,sel=null,dragX=null,dragY=0,moved=0,started=false;
 const run=$("#run"),onScroll=()=>{const m=run.offsetHeight-innerHeight;tT=m>0?cl(scrollY/m,0,1):0};addEventListener("scroll",onScroll,{passive:true});
-cv.addEventListener("pointerdown",e=>{dragX=e.clientX;dragY=e.clientY;moved=0});
+// الممر كله فيديو حقيقي يمشي ويا السحب لحد نبض، وبآخره صورة نبض بدقتها الكاملة والكشف فوكها (2026-12-12)
+// VM = وضع الفيديو؛ إذا الفيديو فشل نرجع للمشهد الحي (3D) مثل قبل
+const HV=$("#hv"),HS=$("#hs"),RV=$("#rv"),RVI=RV.firstChild,RVG=RV.lastChild,SUNL=$("#sunl"),VE=.74;let hvS=0,VM=!document.documentElement.classList.contains("nogl");
+// مكان القنينة بصورة النهاية (بكسلات الصورة الأصلية 1530×2720)
+const SI={w:1530,h:2720,bx:624,by:1026,bw:248,bh:631,lx:401,ly:1016,lw:528,lh:680};let SB=null;let RB={x:0,y:0,w:0,h:0},LK=1;
+const HBW=$("#hbw"),HBS=HBW.firstChild,HBB=HBW.lastChild;
+if(VM)document.documentElement.classList.add("vm");
+const vmOff=()=>{VM=false;ldRun();if(!started){$("#load").classList.add("off");t0=performance.now();started=true}document.documentElement.classList.remove("vm");HV.style.display=HS.style.display="none";try{R.shadowMap.needsUpdate=true}catch(e){}};
+// الممر = 121 صورة تنرسم على canvas حسب السحب (أنعم من تقديم الفيديو، خصوصاً بالآيفون). التحميل: الأولى، الأخيرة، بعدين متفرّقة وتتعبّى
+const HX=HV.getContext("2d"),SQ={n:+HV.dataset.n,u:HV.dataset.seq,im:[],k:""};
+const sqUrl=i=>SQ.u+String(i).padStart(3,"0")+".webp";
+function sqGet(i){return new Promise(r=>{const im=new Image();im.decoding="async";im.onload=()=>{SQ.im[i]=im;SQ.k="";r(1)};im.onerror=()=>r(0);im.src=sqUrl(i)})}
+if(VM)sqGet(0).then(ok=>{if(!ok){vmOff();return}
+ if(!started){$("#load").classList.add("off");t0=performance.now();started=true}
+ fetch(HV.dataset.side).then(r=>r.json()).then(j=>SB=j).catch(()=>{});
+ const ord=[SQ.n-1],seen=new Set([0,SQ.n-1]);[16,8,4,2,1].forEach(st=>{for(let i=0;i<SQ.n;i+=st)if(!seen.has(i)){seen.add(i);ord.push(i)}});
+ let q=0,done=0;const nx=()=>{if(q>=ord.length)return;const i=ord[q++];sqGet(i).then(()=>{done++;if(done===24){HS.src=HS.dataset.src;HBS.src=HBS.dataset.src;HBB.src=HBB.dataset.src}if(done===ord.length)ldRun();nx()})};for(let c=0;c<6;c++)nx()});
+function sqNear(i,d){for(let j=i;j>=0&&j<SQ.n;j+=d)if(SQ.im[j])return j;return -1}
+const sqE=p=>1-Math.pow(1-p,1.5); // يبطّي بهدوء لحد ما يوقف على الحجرة
+function sqDraw(p){const x=sqE(p)*(SQ.n-1),a=Math.floor(x);let ia=SQ.im[a]?a:sqNear(a,-1),ib=a+1<SQ.n?(SQ.im[a+1]?a+1:sqNear(a+1,1)):ia;
+ if(ia<0)ia=ib;if(ib<0)ib=ia;if(ia<0)return;const w=ib>ia?cl((x-ia)/(ib-ia),0,1):0,k=ia+"|"+ib+"|"+w.toFixed(3);if(k===SQ.k)return;SQ.k=k;
+ HX.globalAlpha=1;HX.drawImage(SQ.im[ia],0,0,600,1067);if(w>.003){HX.globalAlpha=w;HX.drawImage(SQ.im[ib],0,0,600,1067)}}
+RVI.style.backgroundImage="url("+AH+HERO+"-in.webp)";RVI.style.webkitMaskImage=RVI.style.maskImage="url("+P[HERO].img+")";
+function sidePick(x,y){if(!SB||tC>=VE)return null;const fr=SB.b[Math.min(SB.n-1,Math.round(sqE(cl(tC/VE,0,1))*(SB.n-1)))];if(!fr||!fr.length)return null;
+ const r=HV.getBoundingClientRect(),k=Math.max(r.width/9,r.height/16),ox=r.left+(r.width-9*k)/2,oy=r.top+(r.height-16*k)/2,nx=(x-ox)/(9*k),ny=(y-oy)/(16*k);let best=null,bd=9;
+ fr.forEach(b=>{if(nx>b[1]&&nx<b[1]+b[3]&&ny>b[2]&&ny<b[2]+b[4]){const d=Math.hypot(nx-b[1]-b[3]/2,ny-b[2]-b[4]/2);if(d<bd){bd=d;best=b[0]}}});return best}
+function vlay(){const k=Math.max(innerWidth/SI.w,innerHeight/SI.h),ox=(innerWidth-SI.w*k)/2,oy=(innerHeight-SI.h*k)/2;
+ RB={x:ox+SI.bx*k,y:oy+SI.by*k,w:SI.bw*k,h:SI.bh*k};LK=k;Object.assign(HBW.style,{left:ox+SI.lx*k+"px",top:oy+SI.ly*k+"px",width:SI.lw*k+"px",height:SI.lh*k+"px"});Object.assign(RV.style,{left:RB.x+"px",top:RB.y+"px",width:RB.w+"px",height:RB.h+"px"});
+ const bw=RB.w/BOX[2],bh=RB.h/BOX[3];RVI.style.backgroundSize=bw+"px "+bh+"px";RVI.style.backgroundPosition=(-BOX[0]*bw)+"px "+(-BOX[1]*bh)+"px"}
+addEventListener("resize",vlay);vlay();
+(function vloop(){requestAnimationFrame(vloop);if(!VM)return;const p=cl(tC/VE,0,1);hvS=p;
+ sqDraw(p);
+ const f=HS.complete&&HS.naturalWidth?sm(.95,1,hvS):0,o=Math.round(f*1000)/1000;if(HS._o!==o){HS._o=o;HS.style.opacity=o}
+ // نبض تنزل وتستقر على الحجر بعد ما يوقف الفيديو
+ const e=HBB.complete&&HBB.naturalWidth?sm(.735,.785,tC):0,eo=Math.round(e*1000)/1000;if(HBB._o!==eo){HBB._o=eo;const q=1-Math.pow(1-e,3);HBB.style.opacity=Math.min(1,e*1.6);HBB.style.transform="translate3d(0,"+((1-q)*-34*LK*2.2).toFixed(1)+"px,0)";HBS.style.opacity=q}
+ // الشمس: ضوء دافي يمشي ويا الإصبع (مو ضوء حقيقي مثل الـ3D، بس يحس)
+ const sx=50+sC*38;SUNL.style.background="radial-gradient(70% 55% at "+sx+"% 38%,rgba(255,214,150,.75),rgba(255,214,150,0) 70%),linear-gradient(90deg,rgba(60,40,20,"+(.28*Math.max(0,sC))+"),rgba(60,40,20,0) 45%,rgba(60,40,20,0) 55%,rgba(60,40,20,"+(.28*Math.max(0,-sC))+"))";SUNL.style.opacity=started?.85:0})();
+addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("#tip,#nv,.pg,#top,a,button,input,select,textarea,#cart,#fd"))return;if(scrollY>run.offsetHeight)return;dragX=e.clientX;dragY=e.clientY;moved=0});
 addEventListener("pointermove",e=>{if(dragX===null){if(e.pointerType==="mouse"){yawT=-(e.clientX/innerWidth-.5)*.12}return}
  const dx=e.clientX-dragX;moved+=Math.abs(dx)+Math.abs(e.clientY-dragY);dragX=e.clientX;dragY=e.clientY;sT=cl(sT-dx/innerWidth*2.4,-1,1);yawT=cl(yawT+dx/innerWidth*.25,-.14,.14)});
 const up=e=>{if(dragX!==null&&moved<10&&e.type==="pointerup")pick(e.clientX,e.clientY);dragX=null;if(e.pointerType!=="mouse")yawT=0};
 addEventListener("pointerup",up);addEventListener("pointercancel",up);
 const ray=new THREE.Raycaster(),nd=new THREE.Vector2();
-function pick(x,y){nd.set(x/SW*2-1,-(y/SH)*2+1);ray.setFromCamera(nd,cam);const h=ray.intersectObjects(BOT.map(b=>b.o));
+function pick(x,y){if(VM){if(tC>.7&&x>RB.x&&x<RB.x+RB.w&&y>RB.y&&y<RB.y+RB.h){show(HB);return}const id=sidePick(x,y),B=id&&BOT.find(o=>o.id===id);if(B)show(B);else hide();return}nd.set(x/SW*2-1,-(y/SH)*2+1);ray.setFromCamera(nd,cam);const h=ray.intersectObjects(BOT.map(b=>b.o));
  const hit=h.find(q=>{const B=BOT.find(b=>b.o===q.object),u=q.uv;return B&&B.m.uniforms.map.value.image&&alphaAt(B,u)>.3});
  if(hit)show(BOT.find(b=>b.o===hit.object));else hide()}
 const acv=document.createElement("canvas"),acx=acv.getContext("2d",{willReadFrequently:true}),AC={};
@@ -715,12 +765,12 @@ $("#h3n").textContent=P[HERO].name;$("#h3w").textContent=P[HERO].why;$("#h3e").t
 const band=(t,a,b,f=.05)=>sm(a-f,a,t)*(1-sm(b,b+f,t));
 const sv=new THREE.Vector3(),cr=new THREE.Vector3(),tmp=new THREE.Vector3(),lk=new THREE.Vector3(),c1=new THREE.Color(0xFFAE66),c2=new THREE.Color(0xFFE0B4);
 let heroTipped=false;
-man.onLoad=()=>{$("#load").classList.add("off");t0=performance.now();started=true};
+man.onLoad=()=>{if(started)return;$("#load").classList.add("off");t0=performance.now();started=true};
 const UI=$(".ui"),LABS=$("#labs");let pS=9,pTC=-1,pYaw=9,still=0,ftA=16,ftN=0;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);
  // دقة تتكيف: إذا الجهاز ما يلحك، نقلل الدقة شوية شوية
  ftA+=((now-last)-ftA)*.05;last=now;if(started&&intro>=1&&++ftN>90){ftN=0;if(ftA>24&&PR>1){PR=Math.max(1,PR-.2);R.setPixelRatio(PR);size()}}
- if(!started){R.render(S,cam);return}
+ if(!started){if(!VM)R.render(S,cam);return}
  const rb=run.getBoundingClientRect().bottom,hv=sm(innerHeight*.3,innerHeight*.8,rb);if(UI._h!==hv){UI._h=hv;UI.style.opacity=hv;LABS.style.opacity=hv}
  if(hv<.5&&sel===HB){hide();}
  if(rb<-40)return;
@@ -747,17 +797,18 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
   B.m.uniforms.lit.value=mix(.55,1.03,ie)*mix(.9,1,sm(.4,1,el));B.m.uniforms.sd.value=s<0?-1:1;
   B.m.uniforms.sel.value+=((sel===B?1:0)-B.m.uniforms.sel.value)*Math.min(1,dt*5)});
  HB.m.uniforms.rev.value=rev;
+ if(VM){const ci="inset(0 0 "+((1-rev)*100).toFixed(2)+"% 0)";if(RVI._c!==ci){RVI._c=ci;RVI.style.clipPath=ci;RVG.style.top=(rev*RB.h).toFixed(1)+"px";RVG.style.opacity=rev>.002&&rev<.995?1:0}}
  // خط الذهب يمشي ويا الكشف
  const gy=HB.base+HB.h*(1-rev),ga=rev>.002&&rev<.995?1:0;
  gold.position.set(0,gy+.002,-9.19);gold.scale.set(HB.w*1.7,.0045,1);gold.quaternion.copy(HB.o.quaternion);gold.material.opacity+=(ga-gold.material.opacity)*.2;
  halo.position.copy(gold.position);halo.position.z+=.01;halo.scale.set(HB.w*3.2,.16,1);halo.quaternion.copy(HB.o.quaternion);halo.material.opacity=gold.material.opacity*.9;
  // المكونات: نقطة على حافة القنينة ← الشاشة
  cr.set(1,0,0).applyQuaternion(HB.o.quaternion);
- if(rev>0||LBS.some(L=>L.on))LBS.forEach(L=>{const on=rev>L.v+.03;if(on!==L.on){L.on=on;L.e.style.opacity=on?1:0;if(on)L.w=L.e.offsetWidth}if(!on)return;tmp.copy(HB.o.position);tmp.y=HB.base+HB.h*(1-L.v);tmp.addScaledVector(cr,L.s*HB.w*.5);tmp.project(cam);
-  const x=(tmp.x*.5+.5)*SW,y=(-tmp.y*.5+.5)*SH;
+ if(rev>0||LBS.some(L=>L.on))LBS.forEach(L=>{const on=rev>L.v+.03;if(on!==L.on){L.on=on;L.e.style.opacity=on?1:0;if(on)L.w=L.e.offsetWidth}if(!on)return;let x,y;if(VM){x=L.s>0?RB.x+RB.w:RB.x;y=RB.y+RB.h*L.v}else{tmp.copy(HB.o.position);tmp.y=HB.base+HB.h*(1-L.v);tmp.addScaledVector(cr,L.s*HB.w*.5);tmp.project(cam);
+  x=(tmp.x*.5+.5)*SW;y=(-tmp.y*.5+.5)*SH}
   const X=Math.round(L.s>0?x+4:x-4-L.w),Y=Math.round(y-11);if(L.X!==X||L.Y!==Y){L.X=X;L.Y=Y;L.e.style.transform=`translate3d(${X}px,${Y}px,0)`}});
  // النصوص
- const o=[ (1-sm(.03,.1,tC))*sm(.15,.6,intro), band(tC,.15,.33), band(tC,.42,.6), band(tC,.66,.745,.03), band(tC,.805,.9,.03)];
+ const o=[ (1-sm(.03,.1,tC))*sm(.15,.6,intro), band(tC,.24,.38), band(tC,.45,.6), band(tC,.74,.77,.02), band(tC,.81,.9,.02)];
  pn.forEach((e,i)=>{const v=Math.round(o[i]*1000)/1000;if(e._o===v)return;e._o=v;e.style.opacity=v;e.style.transform=`translateY(${(1-v)*14}px)`});
  hint.style.opacity=(1-sm(.01,.05,tC))*sm(.7,1,intro);top.style.opacity=sm(.08,.14,tC)*(hv>.6?1:0);
  if(tC>.975&&!heroTipped&&hv>.6){heroTipped=true;show(HB)}if(tC<.95&&heroTipped){heroTipped=false;if(sel===HB)hide()}
@@ -765,6 +816,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  // المشهد ساكن؟ ما نعيد الرسم (يوفر البطارية ويخلي السكرول ناعم)
  const mv=Math.abs(tC-pTC)>1e-5||Math.abs(yaw-pYaw)>1e-5||R.shadowMap.needsUpdate||intro<1||dragX!==null||BOT.some(B=>Math.abs(B.m.uniforms.sel.value-(sel===B?1:0))>.002)||Math.abs(gold.material.opacity-(rev>.002&&rev<.995?1:0))>.002;
  pTC=tC;pYaw=yaw;if(!mv&&++still>3)return;if(mv)still=0;
+ if(VM)return; // وضع الفيديو: المشهد الحي مخفي، ما نرسمه
  R.render(S,cam)}
 requestAnimationFrame(frame);onScroll();
 }
