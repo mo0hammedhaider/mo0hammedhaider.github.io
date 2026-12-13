@@ -26,7 +26,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .nogl #hv{display:none}
 #hs{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;object-fit:cover;z-index:0;pointer-events:none;opacity:0}
 .vm #gl{visibility:hidden}.nogl #hs,.nogl #rv,.nogl #sunl{display:none}
-#hbw{position:fixed;left:0;top:0;z-index:1;pointer-events:none;display:none}.vm #hbw{display:block}#hbw img{position:absolute;inset:0;width:100%;height:100%;opacity:0}#hbw .b{will-change:transform,opacity}
+#hbw{position:fixed;left:0;top:0;z-index:1;pointer-events:none;display:none}.vm #hbw{display:block}#hbw img{position:absolute;inset:0;width:100%;height:100%;opacity:0}#hbw .b{will-change:transform,opacity;transform:translate3d(0,var(--dy,-60px),0);transition:transform 1.15s cubic-bezier(.22,1,.36,1),opacity .5s ease}#hbw .s{transition:opacity .9s ease .2s}#hbw.dn .b,#hbw.dn .s{opacity:1}#hbw.dn .b{transform:none}
 #rv{position:fixed;left:0;top:0;z-index:1;pointer-events:none;display:none}.vm #rv{display:block}
 #rv .in{position:absolute;inset:0;background-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%;clip-path:inset(0 0 100% 0)}
 #rv .gd{position:absolute;left:-30%;right:-30%;height:2px;top:0;opacity:0;background:linear-gradient(90deg,transparent,#FFD08A 30%,#FFF1D6 50%,#FFD08A 70%,transparent);box-shadow:0 0 14px 4px rgba(255,200,120,.55);transition:opacity .25s}
@@ -282,7 +282,7 @@ footer .wa svg .ph{fill:#E2BC72;stroke:none}
 </head><body>
 <div id="load"><img src="../lp/logo.webp" alt="دار الجسمي"><div class="bar"><i id="lbar"></i></div></div>
 <div id="fb"></div>
-<canvas id="gl" aria-label="ممر أقواس دار الجسمي"></canvas><canvas id="hv" width="600" height="1067" style="background:#E9DFD2 url(../home/v/s/000.webp) center/cover no-repeat" data-seq="../home/v/s/" data-n="121" data-side="../home/v/side.json" aria-hidden="true"></canvas><img id="hs" alt="" aria-hidden="true" data-src="../home/v/nabd-end.webp"><div id="hbw" aria-hidden="true"><img class="s" alt="" data-src="../home/v/nabd-sh.webp"><img class="b" alt="" data-src="../home/v/nabd-btl.webp"></div><div id="rv" aria-hidden="true"><i class="in"></i><b class="gd"></b></div><div id="sunl"></div><div id="vig"></div><div id="grain"></div>
+<canvas id="gl" aria-label="ممر أقواس دار الجسمي"></canvas><canvas id="hv" width="1080" height="1920" style="background:#E9DFD2 url(../home/v/s/000.webp) center/cover no-repeat" data-seq="../home/v/s/" data-hi="../home/v/h/" data-n="121" data-side="../home/v/side.json" aria-hidden="true"></canvas><img id="hs" alt="" aria-hidden="true" data-src="../home/v/nabd-end.webp"><div id="hbw" aria-hidden="true"><img class="s" alt="" data-src="../home/v/nabd-sh.webp"><img class="b" alt="" data-src="../home/v/nabd-btl.webp"></div><div id="rv" aria-hidden="true"><i class="in"></i><b class="gd"></b></div><div id="sunl"></div><div id="vig"></div><div id="grain"></div>
 <div id="top"><img src="../lp/logo.webp" alt="دار الجسمي"></div>
 <div class="ui" aria-live="polite">
  <div class="pn" id="p0"><img src="../lp/logo.webp" alt=""><h1>دار الجسمي</h1><p style="font-size:21px;font-weight:700;color:#4A3A2B">اكتشف عطورنا</p><p style="font-size:14px;color:#6B5844;margin-top:4px">دوس على أي عطر وتعرّف عليه</p><span class="en">ALJASSMI · HOUSE OF PERFUME</span></div>
@@ -711,33 +711,48 @@ const SI={w:1530,h:2720,bx:624,by:1026,bw:248,bh:631,lx:401,ly:1016,lw:528,lh:68
 const HBW=$("#hbw"),HBS=HBW.firstChild,HBB=HBW.lastChild;
 if(VM)document.documentElement.classList.add("vm");
 const vmOff=()=>{VM=false;ldRun();if(!started){$("#load").classList.add("off");t0=performance.now();started=true}document.documentElement.classList.remove("vm");HV.style.display=HS.style.display="none";try{R.shadowMap.needsUpdate=true}catch(e){}};
-// الممر = 121 صورة تنرسم على canvas حسب السحب (أنعم من تقديم الفيديو، خصوصاً بالآيفون). التحميل: الأولى، الأخيرة، بعدين متفرّقة وتتعبّى
-const HX=HV.getContext("2d"),SQ={n:+HV.dataset.n,u:HV.dataset.seq,im:[],k:""};
-const sqUrl=i=>SQ.u+String(i).padStart(3,"0")+".webp";
-function sqGet(i){return new Promise(r=>{const im=new Image();im.decoding="async";im.onload=()=>{SQ.im[i]=im;SQ.k="";r(1)};im.onerror=()=>r(0);im.src=sqUrl(i)})}
-if(VM)sqGet(0).then(ok=>{if(!ok){vmOff();return}
+// الممر = 121 صورة على canvas حسب السحب. طبقتين: s/ سريعة (600) تنزل أول، وh/ عالية (1080×1920) تنزل وراها وتحل محلها.
+// الصور تنفك بـ createImageBitmap بس اللي جنب مكانك (ذاكرة ثابتة، ماكو فك ثقيل وقت السحب = ماكو تقطيع بالآيفون) (2026-12-13)
+const HX=HV.getContext("2d"),SQ={n:+HV.dataset.n,u:HV.dataset.seq,uh:HV.dataset.hi,lo:[],hi:[],bl:[],bh:[],k:"",fly:0,a:0,dir:1};
+const NC=navigator.connection||{},HIOK=!!window.createImageBitmap&&!NC.saveData&&!/(^|-)2g|3g/.test(NC.effectiveType||"");
+const sqUrl=(i,h)=>(h?SQ.uh:SQ.u)+String(i).padStart(3,"0")+".webp";
+const sqFetch=(i,h)=>fetch(sqUrl(i,h)).then(r=>r.ok?r.blob():null).then(b=>{if(b)(h?SQ.bh:SQ.bl)[i]=b;return !!b}).catch(()=>false);
+function sqDec(i,h){const b=(h?SQ.bh:SQ.bl)[i];if(!b)return;SQ.fly++;const mark=h?"H":"L";(h?SQ.hi:SQ.lo)[i]=mark;
+ (window.createImageBitmap?createImageBitmap(b):new Promise((r,j)=>{const im=new Image();im.onload=()=>r(im);im.onerror=j;im.src=URL.createObjectURL(b)})).then(bm=>{SQ.fly--;const A=h?SQ.hi:SQ.lo;if(A[i]!==mark){bm.close&&bm.close();return}A[i]=bm;SQ.k=""}).catch(()=>{SQ.fly--;(h?SQ.hi:SQ.lo)[i]=0})}
+const sqHas=(A,i)=>A[i]&&typeof A[i]==="object";
+// يخلي المفكوك جنب مكانك بس: العالية 14 صورة، السريعة 30
+function sqKeep(){const a=SQ.a,d=SQ.dir;
+ for(let r=0;r<10&&SQ.fly<3;r++){for(const i of [a+r*d,a-r*d,a+(r+1)*d]){if(i<0||i>=SQ.n||SQ.fly>=3)continue;if(SQ.bh[i]&&!SQ.hi[i])sqDec(i,1);else if(!SQ.hi[i]&&SQ.bl[i]&&!SQ.lo[i]&&r<6)sqDec(i,0)}}
+ const ev=(A,cap)=>{const on=[];A.forEach((v,i)=>{if(v&&typeof v==="object")on.push(i)});if(on.length<=cap)return;on.sort((x,y)=>Math.abs(y-a)-Math.abs(x-a));on.slice(0,on.length-cap).forEach(i=>{A[i].close&&A[i].close();A[i]=0})};
+ ev(SQ.hi,14);ev(SQ.lo,30);SQ.lo.forEach((v,i)=>{if(v&&typeof v==="object"&&sqHas(SQ.hi,i)){v.close&&v.close();SQ.lo[i]=0}})}
+if(VM)sqFetch(0,0).then(ok=>{if(!ok){vmOff();return}sqDec(0,0);
  if(!started){$("#load").classList.add("off");t0=performance.now();started=true}
  fetch(HV.dataset.side).then(r=>r.json()).then(j=>SB=j).catch(()=>{});
  const ord=[SQ.n-1],seen=new Set([0,SQ.n-1]);[16,8,4,2,1].forEach(st=>{for(let i=0;i<SQ.n;i+=st)if(!seen.has(i)){seen.add(i);ord.push(i)}});
- let q=0,done=0;const nx=()=>{if(q>=ord.length)return;const i=ord[q++];sqGet(i).then(()=>{done++;if(done===24){HS.src=HS.dataset.src;HBS.src=HBS.dataset.src;HBB.src=HBB.dataset.src}if(done===ord.length)ldRun();nx()})};for(let c=0;c<6;c++)nx()});
-function sqNear(i,d){for(let j=i;j>=0&&j<SQ.n;j+=d)if(SQ.im[j])return j;return -1}
+ let q=0,done=0,hq=null,hn=0;
+ const hx=()=>{if(!hq){hq=[...Array(SQ.n).keys()].sort((x,y)=>((x<SQ.a?1e3:0)+Math.abs(x-SQ.a))-((y<SQ.a?1e3:0)+Math.abs(y-SQ.a)))}if(hn>=hq.length)return;const i=hq[hn++];sqFetch(i,1).then(hx)};
+ const nx=()=>{if(q>=ord.length)return;const i=ord[q++];sqFetch(i,0).then(()=>{done++;if(done===24){HS.src=HS.dataset.src;HBS.src=HBS.dataset.src;HBB.src=HBB.dataset.src}
+  if(done===ord.length){ldRun();if(HIOK)for(let c=0;c<6;c++)hx()}nx()})};for(let c=0;c<8;c++)nx()});
+function sqNear(i,d){for(let j=i;j>=0&&j<SQ.n;j+=d)if(sqHas(SQ.hi,j)||sqHas(SQ.lo,j))return j;return -1}
+const sqBm=i=>sqHas(SQ.hi,i)?SQ.hi[i]:SQ.lo[i];
 const sqE=p=>1-Math.pow(1-p,1.5); // يبطّي بهدوء لحد ما يوقف على الحجرة
-function sqDraw(p){const x=sqE(p)*(SQ.n-1),a=Math.floor(x);let ia=SQ.im[a]?a:sqNear(a,-1),ib=a+1<SQ.n?(SQ.im[a+1]?a+1:sqNear(a+1,1)):ia;
- if(ia<0)ia=ib;if(ib<0)ib=ia;if(ia<0)return;const w=ib>ia?cl((x-ia)/(ib-ia),0,1):0,k=ia+"|"+ib+"|"+w.toFixed(3);if(k===SQ.k)return;SQ.k=k;
- HX.globalAlpha=1;HX.drawImage(SQ.im[ia],0,0,600,1067);if(w>.003){HX.globalAlpha=w;HX.drawImage(SQ.im[ib],0,0,600,1067)}}
+function sqDraw(p){const x=sqE(p)*(SQ.n-1),a=Math.floor(x);if(a!==SQ.a){SQ.dir=a>SQ.a?1:-1;SQ.a=a}sqKeep();
+ let ia=sqNear(a,-1),ib=a+1<SQ.n?sqNear(a+1,1):ia;if(ia<0)ia=ib;if(ib<0)ib=ia;if(ia<0)return;
+ const w=ib>ia?cl((x-ia)/(ib-ia),0,1):0,A=sqBm(ia),B=sqBm(ib),k=ia+"|"+ib+"|"+w.toFixed(3)+"|"+(A.width)+"|"+(B.width);if(k===SQ.k)return;SQ.k=k;
+ HX.globalAlpha=1;HX.drawImage(A,0,0,1080,1920);if(w>.003&&ib!==ia){HX.globalAlpha=w;HX.drawImage(B,0,0,1080,1920)}}
 RVI.style.backgroundImage="url("+AH+HERO+"-in.webp)";RVI.style.webkitMaskImage=RVI.style.maskImage="url("+P[HERO].img+")";
 function sidePick(x,y){if(!SB||tC>=VE)return null;const fr=SB.b[Math.min(SB.n-1,Math.round(sqE(cl(tC/VE,0,1))*(SB.n-1)))];if(!fr||!fr.length)return null;
  const r=HV.getBoundingClientRect(),k=Math.max(r.width/9,r.height/16),ox=r.left+(r.width-9*k)/2,oy=r.top+(r.height-16*k)/2,nx=(x-ox)/(9*k),ny=(y-oy)/(16*k);let best=null,bd=9;
  fr.forEach(b=>{if(nx>b[1]&&nx<b[1]+b[3]&&ny>b[2]&&ny<b[2]+b[4]){const d=Math.hypot(nx-b[1]-b[3]/2,ny-b[2]-b[4]/2);if(d<bd){bd=d;best=b[0]}}});return best}
 function vlay(){const k=Math.max(innerWidth/SI.w,innerHeight/SI.h),ox=(innerWidth-SI.w*k)/2,oy=(innerHeight-SI.h*k)/2;
- RB={x:ox+SI.bx*k,y:oy+SI.by*k,w:SI.bw*k,h:SI.bh*k};LK=k;Object.assign(HBW.style,{left:ox+SI.lx*k+"px",top:oy+SI.ly*k+"px",width:SI.lw*k+"px",height:SI.lh*k+"px"});Object.assign(RV.style,{left:RB.x+"px",top:RB.y+"px",width:RB.w+"px",height:RB.h+"px"});
+ RB={x:ox+SI.bx*k,y:oy+SI.by*k,w:SI.bw*k,h:SI.bh*k};LK=k;HBW.style.setProperty("--dy",(-34*k*2.2).toFixed(1)+"px");Object.assign(HBW.style,{left:ox+SI.lx*k+"px",top:oy+SI.ly*k+"px",width:SI.lw*k+"px",height:SI.lh*k+"px"});Object.assign(RV.style,{left:RB.x+"px",top:RB.y+"px",width:RB.w+"px",height:RB.h+"px"});
  const bw=RB.w/BOX[2],bh=RB.h/BOX[3];RVI.style.backgroundSize=bw+"px "+bh+"px";RVI.style.backgroundPosition=(-BOX[0]*bw)+"px "+(-BOX[1]*bh)+"px"}
 addEventListener("resize",vlay);vlay();
 (function vloop(){requestAnimationFrame(vloop);if(!VM)return;const p=cl(tC/VE,0,1);hvS=p;
  sqDraw(p);
  const f=HS.complete&&HS.naturalWidth?sm(.95,1,hvS):0,o=Math.round(f*1000)/1000;if(HS._o!==o){HS._o=o;HS.style.opacity=o}
- // نبض تنزل وتستقر على الحجر بعد ما يوقف الفيديو
- const e=HBB.complete&&HBB.naturalWidth?sm(.735,.785,tC):0,eo=Math.round(e*1000)/1000;if(HBB._o!==eo){HBB._o=eo;const q=1-Math.pow(1-e,3);HBB.style.opacity=Math.min(1,e*1.6);HBB.style.transform="translate3d(0,"+((1-q)*-34*LK*2.2).toFixed(1)+"px,0)";HBS.style.opacity=q}
+ // نبض تنزل وتستقر على الحجر بعد ما يوقف المشي: حركة بالوقت (1.15ث) مو ويا السحب، حتى تبقى ناعمة
+ if(HBB.complete&&HBB.naturalWidth){const on=HBW.classList.contains("dn");if(!on&&tC>.742)HBW.classList.add("dn");else if(on&&tC<.722)HBW.classList.remove("dn")}
  // الشمس: ضوء دافي يمشي ويا الإصبع (مو ضوء حقيقي مثل الـ3D، بس يحس)
  const sx=50+sC*38;SUNL.style.background="radial-gradient(70% 55% at "+sx+"% 38%,rgba(255,214,150,.75),rgba(255,214,150,0) 70%),linear-gradient(90deg,rgba(60,40,20,"+(.28*Math.max(0,sC))+"),rgba(60,40,20,0) 45%,rgba(60,40,20,0) 55%,rgba(60,40,20,"+(.28*Math.max(0,-sC))+"))";SUNL.style.opacity=started?.85:0})();
 addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("#tip,#nv,.pg,#top,a,button,input,select,textarea,#cart,#fd"))return;if(scrollY>run.offsetHeight)return;dragX=e.clientX;dragY=e.clientY;moved=0});
