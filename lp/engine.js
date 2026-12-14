@@ -235,7 +235,7 @@ function paintQuiz(){var box=$("#qz");if(qi<QZ.length){var Z=QZ[qi];
     '<a class="cta" href="#order" data-go style="margin-top:14px">اطلب '+esc(LP.name)+'</a><button class="again" id="again">أعيد الاختبار</button></div>';
   setTimeout(function(){$("#rg").style.strokeDashoffset=C*(1-pct/100);var n=0,el=$("#pc"),iv=setInterval(function(){n+=2;if(n>=pct){n=pct;clearInterval(iv)}el.textContent=n},22)},80);
   $("#again").addEventListener("click",function(){ans={};qi=0;paintQuiz()});
-  bindGo(box);$$("[data-add]",box).forEach(function(b){b.addEventListener("click",function(){addExtra(b.dataset.add);$("#order").scrollIntoView({behavior:"smooth"})})});
+  bindGo(box);$$("[data-add]",box).forEach(function(b){b.addEventListener("click",function(){addExtra(b.dataset.add);toOrder()})});
   track("QuizDone",{match:pct,best:best});
 }
 if($("#qz"))paintQuiz();
@@ -280,7 +280,20 @@ function stick(){$("#sticky").classList.add("show")}stick();
 /* 2026-12-01: noHeroPrice يشيل زر الهيرو، فلازم نتأكد إنه موجود وإلا يوكف كل السكربت (الطلب ما يشتغل) */
 if(heroCta)new IntersectionObserver(function(e){inHero=e[0].isIntersecting;stick()}).observe(heroCta);else inHero=false;
 new IntersectionObserver(function(e){inOrder=e[0].isIntersecting;stick();if(inOrder)vcOnce()},{threshold:.05}).observe(orderSec);
-function goOrder(){var o=$("#order");o&&o.scrollIntoView({behavior:"smooth"});if(!window.__ic){window.__ic=1;track("InitiateCheckout",{value:total(),currency:"IQD",content_ids:items().map(function(s){return CAT[s].pid})})}}
+/* 2026-12-14 (محمد «صلّحه»): «اطلب» يوصل ويتأكد. صور الآراء/المكونات فوگ الفورم تكبر وكت السكرول يعبرها، وfold فيرونتي يوگّف السكرول الناعم
+   ⇐ #order كان يوكف بعيد (feronti ~3300px). بعد ما السكرول يهدأ، إذا #order مو بمكانه يعيد (أقصاها 6 مرات، لحد 4ث بعد الضغطة و1.5ث بعد load، سقف 9ث)، ويوقف أول ما الزبون يلمس/يسحب/يكتب. */
+function toOrder(){var o=$("#order");if(!o)return;o.scrollIntoView({behavior:"smooth"});
+  var t0=Date.now(),end=t0+4000,last=NaN,still=0,n=0,done=0,EV=["touchstart","wheel","mousedown","keydown"],
+    quit=function(){done=1;EV.forEach(function(e){removeEventListener(e,quit,true)})},
+    onload=function(){end=Math.min(t0+9000,Math.max(t0+4000,Date.now()+1500))};
+  EV.forEach(function(e){addEventListener(e,quit,{capture:true,passive:true})});
+  if(document.readyState!=="complete"){end=t0+9000;addEventListener("load",onload,{once:true})}
+  (function chk(){if(done)return;if(Date.now()>end)return quit();
+    var y=scrollY;still=Math.abs(y-last)<1?still+1:0;last=y;
+    if(still>=3){var top=o.getBoundingClientRect().top,de=document.documentElement;
+      if(Math.abs(top)>2&&innerHeight+y<de.scrollHeight-2){if(++n>6)return quit();o.scrollIntoView({behavior:"smooth"});still=0}}
+    setTimeout(chk,80)})()}
+function goOrder(){toOrder();if(!window.__ic){window.__ic=1;track("InitiateCheckout",{value:total(),currency:"IQD",content_ids:items().map(function(s){return CAT[s].pid})})}}
 function bindGo(r){$$("[data-go]",r).forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();goOrder()})})}
 bindGo(document);
 if(X.init)try{X.init({$:$,$$:$$,goOrder:goOrder,money:money,track:track})}catch(e){try{console.error(e)}catch(_){}}
