@@ -278,11 +278,11 @@ footer .wa svg .ph{fill:#E2BC72;stroke:none}
 .bc>div:not(.bi):not(.ca){padding:14px 16px 0}.bc .ca{padding:6px 16px 14px;margin:0}.bc .bs{top:10px;left:auto;right:12px}
 @media (prefers-reduced-motion:reduce){#grain,.hint i,.sw b:after{animation:none}}
 @media (min-width:900px){#p0{top:12vh}.pn p{font-size:19px}}
-</style><link rel="preload" as="image" href="../home/v/s/000.webp" fetchpriority="high">
+</style><link rel="preload" as="image" href="../home/v/s/p0.webp" fetchpriority="high">
 </head><body>
 <div id="load"><img src="../lp/logo.webp" alt="دار الجسمي"><div class="bar"><i id="lbar"></i></div></div>
 <div id="fb"></div>
-<canvas id="gl" aria-label="ممر أقواس دار الجسمي"></canvas><canvas id="hv" width="1080" height="1920" style="background:#E9DFD2 url(../home/v/s/000.webp) center/cover no-repeat" data-seq="../home/v/s/" data-hi="../home/v/h/" data-n="121" data-side="../home/v/side.json" aria-hidden="true"></canvas><img id="hs" alt="" aria-hidden="true" data-src="../home/v/nabd-end.webp"><div id="hbw" aria-hidden="true"><img class="s" alt="" data-src="../home/v/nabd-sh.webp"><img class="b" alt="" data-src="../home/v/nabd-btl.webp"></div><div id="rv" aria-hidden="true"><i class="in"></i><b class="gd"></b></div><div id="sunl"></div><div id="vig"></div><div id="grain"></div>
+<canvas id="gl" aria-label="ممر أقواس دار الجسمي"></canvas><canvas id="hv" width="1080" height="1920" style="background:#E9DFD2 url(../home/v/s/p0.webp) center/cover no-repeat" data-seq="../home/v/s/" data-hi="../home/v/h/" data-n="121" data-side="../home/v/side.json" aria-hidden="true"></canvas><img id="hs" alt="" aria-hidden="true" data-src="../home/v/nabd-end.webp"><div id="hbw" aria-hidden="true"><img class="s" alt="" data-src="../home/v/nabd-sh.webp"><img class="b" alt="" data-src="../home/v/nabd-btl.webp"></div><div id="rv" aria-hidden="true"><i class="in"></i><b class="gd"></b></div><div id="sunl"></div><div id="vig"></div><div id="grain"></div>
 <div id="top"><img src="../lp/logo.webp" alt="دار الجسمي"></div>
 <div class="ui" aria-live="polite">
  <div class="pn" id="p0"><img src="../lp/logo.webp" alt=""><h1>دار الجسمي</h1><p style="font-size:21px;font-weight:700;color:#4A3A2B">اكتشف عطورنا</p><p style="font-size:14px;color:#6B5844;margin-top:4px">دوس على أي عطر وتعرّف عليه</p><span class="en">ALJASSMI · HOUSE OF PERFUME</span></div>
@@ -727,7 +727,7 @@ function sqKeep(){const a=SQ.a,d=SQ.dir;
  ev(SQ.hi,14);ev(SQ.lo,30);SQ.lo.forEach((v,i)=>{if(v&&typeof v==="object"&&sqHas(SQ.hi,i)){v.close&&v.close();SQ.lo[i]=0}})}
 if(VM)sqFetch(0,0).then(ok=>{if(!ok){vmOff();return}sqDec(0,0);
  if(!started){$("#load").classList.add("off");t0=performance.now();started=true}
- fetch(HV.dataset.side).then(r=>r.json()).then(j=>SB=j).catch(()=>{});
+ fetch(HV.dataset.side).then(r=>r.json()).then(j=>{SB=j;spLoad()}).catch(()=>{SP.hold=0});
  const ord=[SQ.n-1],seen=new Set([0,SQ.n-1]);[16,8,4,2,1].forEach(st=>{for(let i=0;i<SQ.n;i+=st)if(!seen.has(i)){seen.add(i);ord.push(i)}});
  let q=0,done=0,hq=null,hn=0;
  const hx=()=>{if(!hq){hq=[...Array(SQ.n).keys()].sort((x,y)=>((x<SQ.a?1e3:0)+Math.abs(x-SQ.a))-((y<SQ.a?1e3:0)+Math.abs(y-SQ.a)))}if(hn>=hq.length)return;const i=hq[hn++];sqFetch(i,1).then(hx)};
@@ -738,8 +738,21 @@ const sqBm=i=>sqHas(SQ.hi,i)?SQ.hi[i]:SQ.lo[i];
 const sqE=p=>1-Math.pow(1-p,1.5); // يبطّي بهدوء لحد ما يوقف على الحجرة
 function sqDraw(p){const x=sqE(p)*(SQ.n-1),a=Math.floor(x);if(a!==SQ.a){SQ.dir=a>SQ.a?1:-1;SQ.a=a}sqKeep();
  let ia=sqNear(a,-1),ib=a+1<SQ.n?sqNear(a+1,1):ia;if(ia<0)ia=ib;if(ib<0)ib=ia;if(ia<0)return;
- const w=ib>ia?cl((x-ia)/(ib-ia),0,1):0,A=sqBm(ia),B=sqBm(ib),k=ia+"|"+ib+"|"+w.toFixed(3)+"|"+(A.width)+"|"+(B.width);if(k===SQ.k)return;SQ.k=k;
- HX.globalAlpha=1;HX.drawImage(A,0,0,1080,1920);if(w>.003&&ib!==ia){HX.globalAlpha=w;HX.drawImage(B,0,0,1080,1920)}}
+ if(ib-ia>1){ia=ib=(x-ia)<(ib-x)?ia:ib} // ماكو خلط بين صور بعيدة (يطلع صورتين فوق بعض): أقرب صورة بس
+ if(SP.hold&&x<1&&performance.now()-SP.t0<3000)return; // البوستر (بيه العطور) يبقى لحد ما تجهز القناني
+ const w=ib>ia?cl((x-ia)/(ib-ia),0,1):0,A=sqBm(ia),B=sqBm(ib),k=ia+"|"+ib+"|"+w.toFixed(3)+"|"+(A.width)+"|"+(B.width)+"|"+x.toFixed(3);if(k===SQ.k)return;SQ.k=k;
+ HX.globalAlpha=1;HX.drawImage(A,0,0,1080,1920);if(w>.003&&ib!==ia){HX.globalAlpha=w;HX.drawImage(B,0,0,1080,1920)}sideDraw(ib>ia?ia+w*(ib-ia):ia)}
+// العطور الجانبية طبقة حيّة فوق الممر (2026-12-13، محمد: «العطور الجانبية تحتز»). كانت مطبوعة بالصور، والخلط بين صورتين
+// يطلعها صورتين فوق بعض (تتحرك 5–17px بين صورة وصورة) = رجفة. هسه الصور بلا قناني، ومكان كل قنينة من SB.p لكل فريم
+// فيديو (241) مُستكمَل بين فريمين = قنينة وحدة حادة تمشي سموث ويا الحجرة. المولّد: src/hero_src/side_layer.py
+const SP={hold:1,t0:performance.now(),n:0,want:0},SPC=document.createElement("canvas"),SPX=SPC.getContext("2d");
+function spLoad(){if(!SB||!SB.p){SP.hold=0;return}const base=HV.dataset.side.replace(/[^/]*$/,"")+(SB.sprites||"b/"),ids=new Set();SB.p.forEach(f=>f.forEach(q=>ids.add(q[0])));SP.want=ids.size;
+ ids.forEach(id=>{const im=new Image();im.decoding="async";im.onload=im.onerror=()=>{if(im.naturalWidth)SP[id]=im;if(++SP.n>=SP.want)SP.hold=0;SQ.k=""};im.src=base+id+".webp"})}
+function sideDraw(x){if(!SB||!SB.p)return;const N=SB.p.length-1,f=cl(x*N/(SQ.n-1),0,N),t=Math.floor(f),u=f-t,A=SB.p[t]||[],B=SB.p[Math.min(t+1,N)]||[];HX.globalAlpha=1;
+ for(const a of A){const im=SP[a[0]];if(!im)continue;const b=B.find(q=>q[0]===a[0])||a,L=i=>a[i]+(b[i]-a[i])*u,X=L(1),Y=L(2),w=L(3),h=L(4),hz=L(5);
+  if(hz>.004){const cw=Math.ceil(w)+1,ch=Math.ceil(h)+1;if(SPC.width<cw)SPC.width=cw;if(SPC.height<ch)SPC.height=ch;SPX.globalCompositeOperation="source-over";SPX.clearRect(0,0,cw,ch);SPX.drawImage(im,0,0,w,h);
+   SPX.globalCompositeOperation="source-atop";SPX.fillStyle="rgba(232,222,206,"+hz.toFixed(3)+")";SPX.fillRect(0,0,cw,ch);HX.drawImage(SPC,0,0,w,h,X,Y,w,h)}
+  else HX.drawImage(im,X,Y,w,h)}}
 RVI.style.backgroundImage="url("+AH+HERO+"-in.webp)";RVI.style.webkitMaskImage=RVI.style.maskImage="url("+P[HERO].img+")";
 function sidePick(x,y){if(!SB||tC>=VE)return null;const fr=SB.b[Math.min(SB.n-1,Math.round(sqE(cl(tC/VE,0,1))*(SB.n-1)))];if(!fr||!fr.length)return null;
  const r=HV.getBoundingClientRect(),k=Math.max(r.width/9,r.height/16),ox=r.left+(r.width-9*k)/2,oy=r.top+(r.height-16*k)/2,nx=(x-ox)/(9*k),ny=(y-oy)/(16*k);let best=null,bd=9;
