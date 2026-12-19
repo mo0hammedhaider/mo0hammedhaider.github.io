@@ -501,3 +501,6 @@ section{position:relative}
 .tier.hl{border-color:#C9962F}
 /* 2026-12-12 سرعة: engine.js يحط html.cvo لحد load أو أول ضغطة: الأقسام تحت الهيرو ما تنحسب ولا تنرسم قبل أول رسم */
 html.cvo #app>section:not(.hero),html.cvo #app>footer{content-visibility:auto;contain-intrinsic-size:auto 800px}
+
+/* 2026-12-20 روابط التواصل بالفوتر (src/social.py) */
+.soc{margin-top:18px}.soc small{display:block;font-size:12px;opacity:.7;margin-bottom:8px}.soc div{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}.soc a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(249,243,237,.22);background:rgba(249,243,237,.06);color:#F9F3ED;text-decoration:none}.soc a:active{transform:scale(.94)}.soc svg{display:block}
