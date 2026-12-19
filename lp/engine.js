@@ -269,7 +269,19 @@ function paintCart(){var n=items().length,d=disc(),T=TIERS[SEL];
   if($("#hNote"))$("#hNote").innerHTML=(n<=BASE.length)?(LP.priceNote||"")+(LP.bundle?"":'<br>عطرين بخصم <b class="n">18,000</b> · 3 بخصم <b class="n">40,000</b>'):'<s class="was n">'+money(wasAll)+'</s>'+(LP.bundle?tName(T)+(EXTRA.length?" + "+EXTRA.length+(EXTRA.length>1?" عطور":" عطر"):""):n+' عطور بالطلب')+(LP.noSave?'':' · وفّرت <b class="n">'+money(saved)+'</b>');
   $("#stPr").textContent=money(total());$("#stLab").textContent=n<=BASE.length?LP.name:(LP.bundle?tName(T)+(LP.xFlat&&EXTRA.length?" + "+(EXTRA.length===1?"عطر":EXTRA.length===2?"عطرين":EXTRA.length+" عطور"):""):n+" عطور")+(LP.xFlat&&xOff()?" · خصم "+money(xOff())+(LP.xNoShip?"":" · توصيل مجاني"):LP.noSave?"":" · وفّرت "+money(saved));if(CPN)$("#stLab").textContent+=" · كود "+CPN.code;
   if(LP.selAt&&!PICKED&&!EXTRA.length){$("#stPr").textContent=money(TIERS[0].price);$("#stLab").textContent=LP.name+" · يبدأ من"}
+  lpSync();
 }
+/* 2026-12-19 (محمد): اللي يختاره الزبون هنا يبقى بسلة الموقع الرئيسي لما يرجع (aj_lp، الرئيسية تجمعه ويا سلتها aj_cart).
+   يكتب بس إذا اختار بإيده (PICKED) أو ضاف عطر. نفس العطر بالرئيسية = آخر اختيار، مو يتضاعف. الطلب من هنا يمسحه. */
+function hk(s){s=String(s||"");return /^bf-/.test(s)?"b:"+s.slice(3):s==="veronti"?"feronti":s.replace(/-lp$/,"")}
+function lpSync(){try{var x=JSON.parse(localStorage.getItem("aj_lp")||"{}")||{};
+  if(!PICKED&&!EXTRA.length){if(x[LP.slug]){delete x[LP.slug];localStorage.setItem("aj_lp",JSON.stringify(x))}return}
+  var T=TIERS[SEL],me=hk(LP.slug),L=[],w=tWith(T).map(hk);
+  if(w.length&&[me].concat(w).sort().join("+")==="feronti+nabd")L.push({k:"b:fernabd",q:1});
+  else{L.push({k:me,q:T.q});w.forEach(function(k){L.push({k:k,q:1})})}
+  EXTRA.forEach(function(s){var k=hk(s),l=L.filter(function(y){return y.k===k})[0];if(l)l.q++;else L.push({k:k,q:1})});
+  x[LP.slug]={l:L,t:Date.now()};localStorage.setItem("aj_lp",JSON.stringify(x))}catch(e){}}
+function lpClear(){try{var x=JSON.parse(localStorage.getItem("aj_lp")||"{}")||{};delete x[LP.slug];localStorage.setItem("aj_lp",JSON.stringify(x))}catch(e){}}
 paintCart();
 /* 2026-12-01: لمعة وحدة على كرت القطعتين بعد ما تفتح الصفحة (مو نبض يتكرر) */
 if(LP.hl&&$("#pp"))setTimeout(function(){var pp=$("#pp");pp.classList.add("shine1");setTimeout(function(){pp.classList.remove("shine1")},2600)},1200);
@@ -393,7 +405,7 @@ function crm(p){if(TEST)return;var b={order_id:p.ref,phone:p.phone,page:p.page||
 function beacon(){if(TEST)return;crm(payload(ORDER));try{SENT=true;BEACONED=true;navigator.sendBeacon(RELAY,new Blob([JSON.stringify(payload(ORDER))],{type:"text/plain;charset=UTF-8"}))}catch(e){}}
 // رجع للصفحة بعد ما انرسل الطلب وهو طالع: نبينله اللي انرسل فعلاً (بدون إرسال ثاني)
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&BEACONED&&ORDER&&!ORDER.shown){clearTimeout(AUTO);clearInterval(LDI);var o=ORDER;track("Purchase",{content_ids:o.items.map(function(s){return CAT[s].pid}),content_type:"product",value:o.total,currency:"IQD",num_items:o.items.length},{eventID:o.ref});done()}});
-function done(){ORDER.shown=true;var tot=ORDER.total+shipFor(ORDER.q)+(ORDER.hair?HAIR.price:0);
+function done(){ORDER.shown=true;lpClear();var tot=ORDER.total+shipFor(ORDER.q)+(ORDER.hair?HAIR.price:0);
   $("#upSheet").innerHTML='<div class="done"><div class="ok" style="justify-content:center"><i>✓</i>طلبك تثبّت</div><h3>شكراً '+esc(ORDER.name.split(" ")[0])+' 🤍</h3><p class="lead">راح نتصل بيك على <span class="n" dir="ltr">'+ORDER.phone+'</span> نأكد العنوان. المجموع عند الاستلام <b class="n" style="color:var(--br)">'+money(tot)+'</b> د.ع، وتجرّب التستر قبل لا تدفع.</p>'+
    '<div class="wbox" id="wBox"><div class="wh"><b>🛡️ هذا كارت ضمانك</b><span>رقم الضمان <b class="n" dir="ltr">'+wSerial(ORDER)+'</b></span></div>'+
    '<div class="wcv" id="wCv"><img id="wImg" alt=""><button class="wmore" id="wMore">شوف الكارت كامل ⌄</button></div>'+
