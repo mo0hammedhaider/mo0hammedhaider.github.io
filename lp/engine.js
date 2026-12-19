@@ -40,8 +40,8 @@ var TIERS=LP.tiers||(LP.bundle?[{q:1,price:U}]:[1,2,3].map(function(q){return{q:
 if(LP.selAt&&TIERS[LP.selAt])SEL=LP.selAt;
 /* 2026-12-02 (محمد): صفحات العطور المفردة (xFlat): إذا ضاف أي عطر ثاني التوصيل مجاني */
 /* 2026-12-03 (محمد): LP.xNoShip = إضافة عطر ثاني تعطي الخصم بس، بلا توصيل مجاني (نبض) */
-/* 2026-12-19 (محمد: «رتب كلشي»): قاعدة وحدة بكل مكان (الصفحات والرئيسية): التوصيل مجاني إذا الطلب بي قطعتين أو أكثر من غير نبض. نبض ما ينحسب، والباقات (وعرض نبض + فيرونتي) ما تنحسب. صفحات الباقات توصيلها دائماً 5,000 */
-function nnq(q){var n=0;BASE.forEach(function(s){if(hk(s)!=="nabd")n+=q});EXTRA.forEach(function(s){if(hk(s)!=="nabd")n++});return n}
+/* 2026-12-19 (محمد: «رتب كلشي» + «بقي مع نبض»): قاعدة وحدة بكل مكان (الصفحات والرئيسية): شي واحد (قطعة أو باقة) = توصيل 5,000؛ شيئين أو أكثر (قطعتين، عطرين، باقتين…) = التوصيل مجاني */
+function nnq(q){return q+EXTRA.length} /* كم شي بالطلب: كل قطعة أو باقة (عرض «نبض + فيرونتي» = شي واحد) + كل عطر مضاف */
 function shipFor(q){return (LP.freeShipQ||LP.xFlat)&&nnq(q)>=2?0:SHIP}
 function qty(){return TIERS[SEL].q}
 /* 2026-12-05 (محمد): كرت «عطرين سوا» (tier.with=[عطر ثاني من CAT] + tier.was): العطر نفسه + عطر ثاني بسعر واحد (نبض + فيرونتي). بلا with الصفحات ما تتأثر */
@@ -53,7 +53,8 @@ function sum(){return items().reduce(function(a,s){return a+(CAT[s]?CAT[s].price
 function exSum(){return EXTRA.reduce(function(a,s){return a+CAT[s].price},0)}
 function total(){return total0()-cpnOff()}
 /* 2026-12-02 (محمد): LP.xFlat = خصم ثابت مرة وحدة على المجموع إذا ضاف أي عطر ثاني (صفحات العطور المفردة). باقي الصفحات ما تتأثر */
-function xOff(){return LP.xFlat?(EXTRA.length?LP.xFlat:0):EXTRA.length*DISC[2]}
+/* 2026-12-19 محمد: «الـ5,000 هيه نفسها مال التوصيل» — ماكو خصم إضافة عطر؛ العطر الثاني يخلي التوصيل مجاني بس */
+function xOff(){return LP.xFlat?0:EXTRA.length*DISC[2]}
 function exWas(){return EXTRA.reduce(function(a,s){return a+(CAT[s].was>CAT[s].price?CAT[s].was:CAT[s].price)},0)}
 function total0(){if(LP.bundle)return TIERS[SEL].price+exSum()-xOff();
   return U*qty()+exSum()-dN(qty()+EXTRA.length)}
@@ -244,7 +245,7 @@ if($("#qz"))paintQuiz();
 
 /* ===== الخيارات + إضافة عطور ثانية ===== */
 function addExtra(s){if(EXTRA.length>=3)return;EXTRA.push(s);paintCart();track("AddToCart",{content_ids:[CAT[s].pid],value:CAT[s].price,currency:"IQD"})}
-function nextSave(){var n=items().length;if(LP.xFlat)return EXTRA.length?0:LP.xFlat;return LP.bundle?DISC[2]:dN(n+1)-dN(n)}
+function nextSave(){var n=items().length;if(LP.xFlat)return 0;return LP.bundle?DISC[2]:dN(n+1)-dN(n)}
 /* سطر صغير تحت الكرت: «الثانية بـ57,000» + «التوصيل مجاني» (من نفس الأسعار، صادق) */
 function tAdd(t,inTier){var a=[];if(t.add)a.push(esc(t.add));if(LP.freeShipQ&&t.q>=LP.freeShipQ)a.push("التوصيل مجاني");if(!a.length)return"";return inTier?'<span class="save">'+a.join(" · ")+'</span>':a.map(function(x,k){return'<span class="nx'+(k===a.length-1&&LP.freeShipQ&&t.q>=LP.freeShipQ?" fs":"")+'">'+x+'</span>'}).join("")}
 function paintCart(){var n=items().length,d=disc(),T=TIERS[SEL];
@@ -253,7 +254,7 @@ function paintCart(){var n=items().length,d=disc(),T=TIERS[SEL];
   $$(".tier").forEach(function(b){b.addEventListener("click",function(){SEL=+b.dataset.i;PICKED=true;paintCart()})});
   var ns=nextSave(), full=EXTRA.length>=3;
   $("#pickH").textContent=EXTRA.length?"تريد تضيف عطر ثاني بعد؟":"تريد تضيف عطر ثاني ويّا طلبك؟";
-  $("#pickL").innerHTML=full?"وصلت أعلى عدد إضافات بالطلب.":LP.xFlat?(EXTRA.length?'✓ انحسبلك خصم <b class="n">'+money(LP.xFlat)+'</b> د.ع'+(shipFor(qty())?'':' والتوصيل صار مجاني')+'. تكدر تضيف بعد بسعر العرض.':'ضيف أي عطر من هنا ويّا طلبك، وينزل المجموع <b class="n">'+money(LP.xFlat)+'</b> د.ع'+(LP.xNoShip?'':' والتوصيل يصير مجاني'+(CAT.nabd&&BASE.indexOf("nabd")<0?' (ما عدا نبض)':''))+'.'):'كل عطر تضيفه ينزل المجموع. العطر الجاي ينزله <b class="n">'+money(ns)+'</b> د.ع إضافية.';
+  $("#pickL").innerHTML=full?"وصلت أعلى عدد إضافات بالطلب.":LP.xFlat?(EXTRA.length?"✓ "+(shipFor(qty())?"":"التوصيل صار مجاني. ")+"تكدر تضيف بعد بسعر العرض.":"ضيف أي عطر من هنا ويّا طلبك"+(shipFor(qty())?"، والتوصيل يصير مجاني.":".")+""):'كل عطر تضيفه ينزل المجموع. العطر الجاي ينزله <b class="n">'+money(ns)+'</b> د.ع إضافية.';
   $("#picks").style.display=full?"none":"flex";
   $("#picks").innerHTML=Object.keys(CAT).filter(function(s){return BASE.indexOf(s)<0&&tWith(T).indexOf(s)<0&&!CAT[s].noPick&&!(LP.xFlat&&EXTRA.indexOf(s)>=0)}).map(function(s){var c=CAT[s];return'<button type="button" class="pk" data-add="'+s+'"><img loading="lazy" src="'+c.img+'" alt=""><b>'+esc(c.name)+'</b><span>'+esc(c.line)+'</span><div class="pp n">'+(LP.xFlat&&c.was>c.price?'<s>'+money(c.was)+'</s> ':"")+money(c.price)+'</div><span class="ad">'+(ns?'+ ضيف وخصم '+money(ns):'+ ضيف')+'</span></button>'}).join("");
   $$("#picks [data-add]").forEach(function(b){b.addEventListener("click",function(){addExtra(b.dataset.add)})});
